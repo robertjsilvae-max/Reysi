@@ -474,6 +474,76 @@ textarea.ai{display:block;width:100%;box-sizing:border-box;padding:10px 12px;min
 .pbf{height:100%;transform-origin:left center;background:#CDB891;border-radius:999px;transition:transform 260ms cubic-bezier(.23,1,.32,1)}
 [data-motion=reduced] .pbf{transition:none}
 .rpag{display:flex;align-items:center;justify-content:space-between;gap:8px}.rpag .abtn{min-height:40px;white-space:nowrap}
+
+/* ===== v30: verificación con código (cristal) ===== */
+.acard.otw{padding:30px 22px 22px;gap:14px;border-radius:30px;text-align:center;background:linear-gradient(180deg,rgba(22,17,13,.74) 0%,rgba(46,34,25,.58) 58%,rgba(74,55,40,.5) 100%);box-shadow:0 30px 70px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.12)}
+.otc{display:grid;gap:14px;justify-items:center;animation:otin 420ms cubic-bezier(.23,1,.32,1) both}
+@keyframes otin{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.oico{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.26),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.2);color:#F3EBDD;box-shadow:0 8px 22px -10px rgba(0,0,0,.7)}
+.oped{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#F0553C;box-shadow:0 0 0 2px rgba(30,22,16,.9)}
+.oorb{position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(255,255,255,.12);opacity:0}
+.otc[data-st=idle] .oorb{animation:oorb 2.6s ease-out infinite}
+@keyframes oorb{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.25);opacity:0}}
+.oti{margin:6px 0 0;font:600 1.35rem Figtree,system-ui,sans-serif;color:#F7F1E6;letter-spacing:-.01em}
+.osb{margin:0;font-size:.84rem;line-height:1.7;color:rgba(243,235,221,.72)}
+.och{display:inline-block;padding:1px 9px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.08);color:#F3EBDD;font-weight:600;font-size:.8rem}
+.otpz{--bs:44px;--g:8px;position:relative;width:100%;height:150px;touch-action:manipulation}
+@media(max-width:420px){.otpz{--bs:40px;--g:7px}}
+.ob{position:absolute;left:50%;top:50%;width:var(--bs);height:var(--bs);display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;font:600 1.35rem Figtree,system-ui,sans-serif;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translate(calc(-50% + (var(--i) - 2.5) * (var(--bs) + var(--g))),-50%) rotate(0deg) scale(1);transition:transform 560ms cubic-bezier(.23,1,.32,1),background-color 260ms ease-out,border-color 260ms ease-out,opacity 300ms ease-out,box-shadow 220ms ease-out}
+.ob.fl{background:rgba(255,255,255,.13)}
+.ob.act{border-color:rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 20px rgba(255,255,255,.2)}
+.ob.bad{border-color:rgba(240,85,60,.8);background:rgba(240,85,60,.16)}
+.opop{display:block;animation:opop 260ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes opop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+.ocar{width:2px;height:20px;border-radius:2px;background:#F0553C;animation:ocar 1s steps(1) infinite}
+@keyframes ocar{50%{opacity:0}}
+.otpz[data-s=sc] .ob,.otpz[data-s=ok] .ob{transform:translate(calc(-50% + (var(--col) - 1) * (var(--bs) + 30px)),calc(-50% + (var(--row) - .5) * (var(--bs) + 24px))) rotate(var(--rot)) scale(1)}
+.otpz[data-s=ok] .ob{transform:translate(calc(-50% + (var(--col) - 1) * (var(--bs) + 30px)),calc(-50% + (var(--row) - .5) * (var(--bs) + 24px))) rotate(0deg) scale(1);background:rgba(52,199,120,.3);border-color:rgba(130,235,175,.6)}
+.otpz[data-s=conv] .ob,.otpz[data-s=mrg] .ob,.otpz[data-s=chk] .ob{transform:translate(-50%,-50%) rotate(0deg) scale(.25);opacity:0;background:rgba(52,199,120,.3);border-color:rgba(130,235,175,.6)}
+.oln{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;opacity:0}
+.oln line{stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
+.otpz[data-s=ok] .oln{opacity:1}.otpz[data-s=ok] .oln line{animation:oln 560ms cubic-bezier(.23,1,.32,1) forwards}
+.otpz[data-s=ok] .oln line+line{animation-delay:120ms}
+@keyframes oln{to{stroke-dashoffset:0}}
+.odotc{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.85);opacity:0;transform:scale(.2);transition:transform 420ms cubic-bezier(.23,1,.32,1),opacity 260ms ease-out}
+.otpz[data-s=conv] .odotc{opacity:1;transform:scale(1)}
+.ofin{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(160deg,#4FE59A,#1F9F5E);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 14px 36px -10px rgba(52,199,120,.8),0 0 26px rgba(52,199,120,.45);opacity:0;transform:scale(.2);transition:transform 480ms cubic-bezier(.34,1.56,.64,1),opacity 220ms ease-out}
+.otpz[data-s=mrg] .ofin,.otpz[data-s=chk] .ofin{opacity:1;transform:scale(1)}
+.otpz[data-s=chk] .odotc,.otpz[data-s=mrg] .odotc{opacity:0}
+.ochk{width:28px;height:28px}.ochk path{stroke-dasharray:1;stroke-dashoffset:1}
+.ochk.on path{animation:ochk 420ms 80ms cubic-bezier(.23,1,.32,1) forwards}
+@keyframes ochk{to{stroke-dashoffset:0}}
+.oin{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;background:transparent;font-size:16px;caret-color:transparent;cursor:text}
+.otpz.shake{animation:oshk 420ms cubic-bezier(.36,.07,.19,.97)}
+@keyframes oshk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.obtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.1);color:rgba(243,235,221,.55);font:600 .95rem Figtree,system-ui,sans-serif;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 260ms ease-out,color 260ms ease-out,box-shadow 260ms ease-out}
+.obtn:active:not(:disabled){transform:scale(.98)}
+.obtn:disabled{cursor:default}
+.obtn.w{background:#F7F2E9;color:#1d1a16;border-color:transparent;box-shadow:0 10px 26px -12px rgba(255,255,255,.5)}
+.obtn.g{background:linear-gradient(180deg,#44D68D,#27A869);color:#fff;border-color:transparent;box-shadow:0 12px 28px -12px rgba(52,199,120,.8)}
+.obtn:focus-visible,.olnk:focus-visible{outline:2px solid #CDB891;outline-offset:3px}
+.ospin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(29,26,22,.25);border-top-color:#1d1a16;animation:ospin .7s linear infinite}
+@keyframes ospin{to{transform:rotate(360deg)}}
+.ores{margin:0;font-size:.78rem;color:rgba(243,235,221,.6);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.ocd{display:inline-flex;align-items:center;gap:6px;color:#F3EBDD}.ocd b{font-weight:600;font-variant-numeric:tabular-nums}
+.ocdr{width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:ospin 1.2s linear infinite}
+.olnk{all:unset;box-sizing:border-box;cursor:pointer;color:#CDB891;font:600 .8rem Figtree,system-ui,sans-serif;padding:8px 10px;border-radius:8px}
+.olnk.dim{color:rgba(243,235,221,.5);font-weight:500}.olnk:disabled{opacity:.4;cursor:default}
+.oko .okb{position:relative;display:grid;place-items:center;width:64px;height:64px;margin-top:2px}
+.okc{position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#52E39C,#1F9F5E);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 14px 34px -10px rgba(52,199,120,.85);animation:okpop 520ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes okpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.okr{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(80,225,150,.55);opacity:0;animation:okrp 2.6s ease-out infinite}
+.okr.r2{animation-delay:.8s}.okr.r3{animation-delay:1.6s}
+@keyframes okrp{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.3);opacity:0}}
+.okrows{width:100%;display:grid;gap:8px;margin-top:4px}
+.okrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);text-align:left;opacity:0;animation:otin 420ms 160ms cubic-bezier(.23,1,.32,1) both}
+.okrow+.okrow{animation-delay:260ms}
+.okri{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.09);color:#F3EBDD;flex:none}
+.okt{display:grid;min-width:0;flex:1}.okt b{font-size:.84rem;color:#F7F1E6;font-weight:600}.okt small{font-size:.72rem;color:rgba(243,235,221,.55);overflow:hidden;text-overflow:ellipsis}
+.okck{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#35C97B;color:#fff;flex:none}.okck .ochk{width:13px;height:13px}
+[data-motion=reduced] .otc,[data-motion=reduced] .okrow,[data-motion=reduced] .okc,[data-motion=reduced] .okr,[data-motion=reduced] .oorb,[data-motion=reduced] .opop,[data-motion=reduced] .otpz.shake{animation:none!important}
+[data-motion=reduced] .ob,[data-motion=reduced] .ofin,[data-motion=reduced] .odotc,[data-motion=reduced] .obtn{transition:none!important}
+[data-motion=reduced] .okrow{opacity:1}[data-motion=reduced] .ochk path{stroke-dashoffset:0!important;animation:none!important}
 </style></head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -1457,13 +1527,52 @@ function App(){
  <footer className="mut text-xs">Fuente: ${D.src}. Solo registros con Código 0 y 2. Ingresos = monto neto en $ (sin IVA); se excluyen facturas nulas. Cada fila del archivo cuenta como una transacción.</footer>
  <//>`}</main></div>`}
 const SB_URL='https://egrwdackgunlkomunkil.supabase.co',SB_KEY='sb_publishable_N3FIbUcfuvG8YBguygH_gg_zfrE2fjy';
-const AUTH={user:null};
+const AUTH={user:null,hold:false};
 const ensureProds=d=>{['Tablón A','Tablón ancho'].forEach(n=>{if(Array.isArray(d.pr)&&!d.pr.includes(n)){d.pr.push(n);if(Array.isArray(d.un))d.un.push('M3')}})};
 const SBC=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const BACK=()=>location.origin+location.pathname;
 const bgS=()=>({backgroundImage:(typeof WP!=='undefined'&&WP[0])?'url('+WP[0]+')':'none'});
-function AuthScreen({recover,onDone}){
- const [mo,setMo]=useState(recover?'rec':'in'),[em,setEm]=useState(''),[pw,setPw]=useState(''),[nm,setNm]=useState(''),[sh,setSh]=useState(false),[bz,setBz]=useState(false),[ms,setMs]=useState(null);
+const OTP_LEN=6,OROT=[-8,6,-5,7,-6,9];
+const maskE=e=>{const p=String(e||'').split('@'),a=p[0]||'';return(a.length>3?a.slice(0,2)+'••••'+a.slice(-1):a.slice(0,1)+'••••')+'@'+(p[1]||'')};
+const OMail=()=>html`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg>`;
+const OChk=({c})=>html`<svg className=${c||'ochk'} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="1" d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg>`;
+function OtpScreen({email,type,onBack,onVerified}){
+ const [v,setV]=useState(''),[st,setSt]=useState('idle'),[er,setEr]=useState(''),[cd,setCd]=useState(60),[ln,setLn]=useState(null),[foc,setFoc]=useState(true),zr=useRef(),ir=useRef(),alive=useRef(true);
+ useEffect(()=>{alive.current=true;if(ir.current)ir.current.focus();return()=>{alive.current=false}},[]);
+ useEffect(()=>{if(cd<=0)return;const t=setTimeout(()=>setCd(c=>c-1),1000);return()=>clearTimeout(t)},[cd]);
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),red=document.documentElement.dataset.motion==='reduced';
+ const run=async code=>{if(st==='verifying'||st==='ok'||st==='conv'||st==='mrg'||st==='chk')return;const t0=Date.now();setSt('verifying');setEr('');
+  let res;try{res=await SBC.auth.verifyOtp({email,token:code,type})}catch(e){res={error:e}}
+  if(!alive.current)return;
+  if(res.error){await sleep(Math.max(0,650-(Date.now()-t0)));if(!alive.current)return;setSt('err');setEr('El código es incorrecto o ya venció. Revisa tu correo e inténtalo de nuevo.');setTimeout(()=>{if(!alive.current)return;setV('');setSt('idle');if(ir.current)ir.current.focus()},650);return}
+  if(red){setSt('done');return}
+  await sleep(Math.max(0,760-(Date.now()-t0)));if(!alive.current)return;
+  const z=zr.current;if(z){const zb=z.getBoundingClientRect(),b=z.querySelectorAll('.ob'),c=r=>({x:r.left+r.width/2-zb.left,y:r.top+r.height/2-zb.top});if(b.length>5)setLn({w:zb.width,h:zb.height,a:[c(b[0].getBoundingClientRect()),c(b[5].getBoundingClientRect())],b:[c(b[2].getBoundingClientRect()),c(b[3].getBoundingClientRect())]})}
+  setSt('ok');await sleep(700);if(!alive.current)return;setSt('conv');await sleep(560);if(!alive.current)return;setSt('mrg');await sleep(460);if(!alive.current)return;setSt('chk');await sleep(1100);if(!alive.current)return;setSt('done')};
+ const onIn=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,OTP_LEN);setV(d);if(d.length===OTP_LEN)setTimeout(()=>run(d),200)};
+ const resend=async()=>{if(cd>0)return;setEr('');setCd(60);try{if(type==='signup')await SBC.auth.resend({type:'signup',email});else await SBC.auth.resetPasswordForEmail(email,{redirectTo:BACK()})}catch(e){}};
+ const sc={idle:'row',err:'row',verifying:'sc',ok:'ok',conv:'conv',mrg:'mrg',chk:'chk'}[st]||'row',full=v.length===OTP_LEN,busy=st!=='idle'&&st!=='err';
+ const clk=cd>0?'0:'+String(cd).padStart(2,'0'):null;
+ if(st==='done')return html`<div className="otc oko"><div className="okb"><span className="okr r1"/><span className="okr r2"/><span className="okr r3"/><div className="okc"><${OChk} c="ochk on"/></div></div>
+  <h2 className="oti">¡Verificado!</h2><p className="osb">${type==='signup'?'Tu correo está confirmado. Bienvenido a Reisy.':'Código correcto. Ahora elige tu nueva clave.'}</p>
+  <div className="okrows"><div className="okrow"><span className="okri"><${OMail}/></span><span className="okt"><b>${type==='signup'?'Correo confirmado':'Identidad confirmada'}</b><small>${maskE(email)}</small></span><span className="okck"><${OChk} c="ochk on"/></span></div>
+  <div className="okrow"><span className="okri"><${Ic} n="saw" s=${20}/></span><span className="okt"><b>${type==='signup'?'Cuenta lista':'Siguiente paso'}</b><small>${type==='signup'?'Tu acceso depende del cargo que te asigne el administrador':'Crear una clave nueva y segura'}</small></span><span className="okck"><${OChk} c="ochk on"/></span></div></div>
+  <button type="button" className="obtn w" onClick=${onVerified} autoFocus>Continuar <span aria-hidden="true">→</span></button></div>`;
+ return html`<div className="otc" data-st=${st}>
+  <div className="oico" aria-hidden="true"><span className="oorb"/><${OMail}/><i className="oped"/></div>
+  <h2 className="oti">Revisa tu correo</h2>
+  <p className="osb">Escribe el código de ${OTP_LEN} dígitos que enviamos a <span className="och">${maskE(email)}</span></p>
+  <div className=${'otpz'+(st==='err'?' shake':'')} ref=${zr} data-s=${sc} onClick=${()=>{if(ir.current)ir.current.focus()}}>
+   ${Array.from({length:OTP_LEN},(_,i)=>{const act=foc&&st==='idle'&&i===Math.min(v.length,OTP_LEN-1);return html`<div key=${i} className=${'ob'+(act?' act':'')+(v[i]?' fl':'')+(st==='err'?' bad':'')} style=${{'--i':i,'--col':i%3,'--row':Math.floor(i/3),'--rot':OROT[i]+'deg'}}>${v[i]?html`<span key=${v[i]+'-'+i} className="opop">${v[i]}</span>`:(act?html`<span className="ocar"/>`:null)}</div>`})}
+   <i className="odotc"/><div className="ofin"><${OChk} c=${'ochk'+(sc==='chk'?' on':'')}/></div>
+   ${ln?html`<svg className="oln" width=${ln.w} height=${ln.h} viewBox=${'0 0 '+ln.w+' '+ln.h} aria-hidden="true"><line pathLength="1" x1=${ln.a[0].x} y1=${ln.a[0].y} x2=${ln.a[1].x} y2=${ln.a[1].y}/><line pathLength="1" x1=${ln.b[0].x} y1=${ln.b[0].y} x2=${ln.b[1].x} y2=${ln.b[1].y}/></svg>`:null}
+   <input ref=${ir} className="oin" value=${v} onInput=${onIn} onFocus=${()=>setFoc(true)} onBlur=${()=>setFoc(false)} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength=${OTP_LEN} disabled=${busy} aria-label=${'Código de '+OTP_LEN+' dígitos'}/></div>
+  <button type="button" className=${'obtn'+(st==='verifying'?' w':st==='ok'||st==='conv'||st==='mrg'||st==='chk'?' g':full?' w':'')} disabled=${!full||busy} onClick=${()=>run(v)}>${st==='verifying'?html`<span className="ospin"/> Verificando…`:st==='ok'||st==='conv'||st==='mrg'||st==='chk'?'✓ Verificado':'Verificar código'}</button>
+  ${er&&html`<div className="amsg er" role="alert">${er}</div>`}
+  <p className="ores">¿No te llegó? ${clk?html`<span className="ocd"><span className="ocdr"/> Reenviar en <b>${clk}</b></span>`:html`<button type="button" className="olnk" onClick=${resend}>Reenviar código</button>`}</p>
+  <button type="button" className="olnk dim" onClick=${onBack} disabled=${busy}>Volver</button></div>`}
+function AuthScreen({recover,onDone,onEnter}){
+ const [mo,setMo]=useState(recover?'rec':'in'),[em,setEm]=useState(''),[pw,setPw]=useState(''),[nm,setNm]=useState(''),[sh,setSh]=useState(false),[bz,setBz]=useState(false),[ms,setMs]=useState(null),[otp,setOtp]=useState(null);
  const go=m=>{setMo(m);setMs(null);setPw('')};
  const ok=m=>setMs({t:'ok',m}),er=m=>setMs({t:'er',m});
  const send=async e=>{e.preventDefault();if(bz)return;setMs(null);const mail=em.trim().toLowerCase();
@@ -1472,14 +1581,15 @@ function AuthScreen({recover,onDone}){
   if(mo==='reg'&&nm.trim().length<2)return er('Escribe tu nombre.');
   setBz(true);
   try{
-   if(mo==='in'){const {error}=await SBC.auth.signInWithPassword({email:mail,password:pw});if(error)er(/confirm/i.test(error.message)?'Confirma tu correo: revisa tu bandeja de Gmail.':'Correo o clave incorrectos.')}
-   else if(mo==='reg'){const {error}=await SBC.auth.signUp({email:mail,password:pw,options:{data:{nombre:nm.trim()},emailRedirectTo:BACK()}});if(error)er('No se pudo crear la cuenta. Revisa los datos e inténtalo de nuevo.');else{ok('Cuenta creada. Revisa tu Gmail para confirmarla y luego inicia sesión.');setMo('in')}}
-   else if(mo==='forgot'){await SBC.auth.resetPasswordForEmail(mail,{redirectTo:BACK()});ok('Si el correo está registrado, te enviamos un enlace para cambiar la clave.')}
-   else{const {error}=await SBC.auth.updateUser({password:pw});if(error)er('No se pudo cambiar la clave. Pide un enlace nuevo.');else{ok('Clave actualizada.');onDone&&onDone()}}
+   if(mo==='in'){const {error}=await SBC.auth.signInWithPassword({email:mail,password:pw});if(error){if(/confirm/i.test(error.message)){try{await SBC.auth.resend({type:'signup',email:mail})}catch(x){}AUTH.hold=true;setOtp({email:mail,type:'signup'})}else er('Correo o clave incorrectos.')}}
+   else if(mo==='reg'){const {data,error}=await SBC.auth.signUp({email:mail,password:pw,options:{data:{nombre:nm.trim()},emailRedirectTo:BACK()}});if(error)er('No se pudo crear la cuenta. Revisa los datos e inténtalo de nuevo.');else if(!(data&&data.session)){AUTH.hold=true;setOtp({email:mail,type:'signup'})}}
+   else if(mo==='forgot'){await SBC.auth.resetPasswordForEmail(mail,{redirectTo:BACK()});AUTH.hold=true;setOtp({email:mail,type:'recovery'})}
+   else{const {error}=await SBC.auth.updateUser({password:pw});if(error)er('No se pudo cambiar la clave. Pide un código nuevo.');else{ok('Clave actualizada.');const f=onEnter||onDone;if(f)f()}}
   }catch(x){er('No se pudo conectar. Revisa tu internet.')}
   setBz(false)};
  const goog=()=>SBC.auth.signInWithOAuth({provider:'google',options:{redirectTo:BACK()}});
  const T={in:'Iniciar sesión',reg:'Crear cuenta',forgot:'Recuperar clave',rec:'Nueva clave'}[mo];
+ if(otp)return html`<div className="auth" style=${bgS()}><div className="acard otw"><${OtpScreen} email=${otp.email} type=${otp.type} onBack=${()=>{AUTH.hold=false;setOtp(null);setMo('in')}} onVerified=${()=>{if(otp.type==='signup'){if(onEnter)onEnter()}else{setOtp(null);setMo('rec');setMs(null)}}}/></div></div>`;
  return html`<div className="auth" style=${bgS()}><form className="acard" onSubmit=${send} noValidate>
   <div className="alogo"><${Ic} n="saw" s=${44}/></div><h1>Reisy</h1><p className="asub">${T}</p>
   ${mo==='reg'&&html`<label className="afl">Nombre<input className="af" value=${nm} onInput=${e=>setNm(e.target.value)} autoComplete="name" maxLength="60"/></label>`}
@@ -1496,9 +1606,9 @@ function Root(){
  useEffect(()=>{if(!SBC)return;
   SBC.auth.getSession().then(({data})=>{if(data.session){AUTH.user=data.session.user;setSess(data.session);setPh('app');setWait(false)}else setPh('auth')});
   const {data:sub}=SBC.auth.onAuthStateChange((ev,s)=>{
-   if(ev==='PASSWORD_RECOVERY'){setPh('recover');return}
+   if(ev==='PASSWORD_RECOVERY'){if(AUTH.hold)return;setPh('recover');return}
    if(ev==='SIGNED_OUT'){AUTH.user=null;D0=null;setSess(null);setProf(null);setDs('idle');setPh('auth');return}
-   if(ev==='SIGNED_IN'&&s){AUTH.user=s.user;setSess(s);setPh(p=>{if(p==='auth'){setWait(true);setTimeout(()=>setWait(false),1400);return'app'}return p==='boot'?'app':p})}});
+   if(ev==='SIGNED_IN'&&s){AUTH.user=s.user;setSess(s);if(AUTH.hold)return;setPh(p=>{if(p==='auth'){setWait(true);setTimeout(()=>setWait(false),1400);return'app'}return p==='boot'?'app':p})}});
   return()=>sub.subscription.unsubscribe()},[]);
  const load=async()=>{const uid=AUTH.user&&AUTH.user.id;if(!uid)return;
   const {data:p}=await SBC.from('profiles').select('estado,rol,nombre,email').eq('id',uid).maybeSingle();setProf(p||{estado:'pendiente'});
@@ -1506,9 +1616,10 @@ function Root(){
    if(error)setDs('err');else if(data&&data.datos&&data.datos.tx&&data.datos.tx.length){D0=data.datos;ensureProds(D0);setDs('ok')}else setDs('empty')}};
  useEffect(()=>{if(!sess)return;load();const ch=SBC.channel('root-'+sess.user.id).on('postgres_changes',{event:'*',schema:'public',table:'profiles',filter:'id=eq.'+sess.user.id},load).subscribe();return()=>{SBC.removeChannel(ch)}},[sess&&sess.user.id]);
  useEffect(()=>{if(ds!=='ok')return;const ch=SBC.channel('kv-live').on('postgres_changes',{event:'*',schema:'public',table:'kv'},p=>{const r=p.new&&p.new.store?p.new:p.old;if(r&&r.store)KVB.emit(r.store)}).subscribe(st=>{if(st==='SUBSCRIBED')Object.keys(KEYP).forEach(k=>KVB.emit(k))});return()=>{SBC.removeChannel(ch)}},[ds]);
+ const goApp=()=>{AUTH.hold=false;setWait(true);setTimeout(()=>setWait(false),1400);setPh('app')};
  if(!SBC)return html`<div className="auth"><div className="acard"><h1>Reisy</h1><p className="amsg er">No se pudo cargar el servicio de acceso. Revisa tu conexión y recarga.</p></div></div>`;
  if(ph==='boot')return html`<${Splash}/>`;
- if(ph==='auth')return html`<${AuthScreen}/>`;
+ if(ph==='auth')return html`<${AuthScreen} onEnter=${goApp}/>`;
  if(ph==='recover')return html`<${AuthScreen} recover=${true} onDone=${()=>setTimeout(()=>setPh('app'),600)}/>`;
  const me=(prof&&prof.nombre)||'';
  if(wait||!prof||ds==='loading')return html`<${Splash} txt=${prof?'Bienvenido'+(me?', '+me:''):'Entrando…'}/>`;
