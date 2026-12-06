@@ -642,6 +642,29 @@ textarea.ai{display:block;width:100%;box-sizing:border-box;padding:10px 12px;min
 @media print{.sb{display:none!important}}
 [data-motion=reduced] .sbe,[data-motion=reduced] .sbc,[data-motion=reduced] .wtab,[data-motion=reduced] .sbk,[data-motion=reduced] .sbci,[data-motion=reduced] .sbt1,[data-motion=reduced] .sbt2{transition:none!important}
 [data-motion=reduced] .sb.open .sbi,[data-motion=reduced] .sb.open .sbmr,[data-motion=reduced] .sb.open .sbri{animation:none!important;opacity:1;transform:none}
+
+/* ===== v32: entrada a la aplicación ===== */
+.intov{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 50%,rgba(224,180,114,.36) 0,rgba(130,90,58,.27) 110px,rgba(62,43,31,.13) 235px,transparent 370px),linear-gradient(180deg,#1f1611 0%,#120d09 100%);-webkit-mask-image:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent var(--r),#000 calc(var(--r) + 28px));mask-image:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent var(--r),#000 calc(var(--r) + 28px))}
+.intl{position:fixed;left:50%;top:50%;z-index:302;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.3),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.2);color:#E8D6AE;box-shadow:0 0 70px rgba(232,200,140,.28),0 18px 40px -16px rgba(0,0,0,.8);animation:intin 620ms cubic-bezier(.23,1,.32,1) both}
+.intl.st{animation:none}
+.intl::before,.intl::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(232,200,140,.28);animation:intp 2.8s ease-out infinite}
+.intl::after{animation-delay:1.4s}
+.intl.go::before,.intl.go::after{animation:none;opacity:0}
+@keyframes intin{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes intp{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.intw{position:fixed;left:50%;top:calc(50% + 66px);z-index:302;transform:translate(-50%,0);display:grid;justify-items:center;gap:2px;text-align:center;color:#F3EBDD;animation:intwin 700ms 180ms cubic-bezier(.23,1,.32,1) both}
+.intw.st{animation:none}
+.intw b{font:italic 600 1.15rem Fraunces,Georgia,serif;letter-spacing:.02em}.intw small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,235,221,.55)}
+@keyframes intwin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.intr{position:fixed;z-index:301;width:120px;height:120px;border-radius:50%;border:2px solid rgba(232,200,140,.7);box-shadow:0 0 30px rgba(232,200,140,.4),inset 0 0 20px rgba(232,200,140,.25);opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+html[data-intro] .appin{animation:none;opacity:0}
+html[data-intro] .sbmid>*,html[data-intro] .sbt,html[data-intro] .sbfab,html[data-intro] .sbgear,html[data-intro] .sbc .sbav{animation:none;opacity:0}
+.appin .sbmid>*,.appin .sbc>.sbgear,.appin .sbc>.sbav{animation:sbpop 460ms calc(200ms + var(--n,0)*42ms) cubic-bezier(.23,1,.32,1) backwards}
+@keyframes sbpop{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+.sbmid>*:nth-child(1){--n:1}.sbmid>*:nth-child(2){--n:2}.sbmid>*:nth-child(3){--n:3}.sbmid>*:nth-child(4){--n:4}.sbmid>*:nth-child(5){--n:5}.sbmid>*:nth-child(6){--n:6}.sbmid>*:nth-child(7){--n:7}.sbmid>*:nth-child(8){--n:8}.sbmid>*:nth-child(9){--n:9}.sbmid>*:nth-child(10){--n:10}.sbmid>*:nth-child(11){--n:11}.sbmid>*:nth-child(12){--n:12}
+.sbc>.sbgear{--n:11}.sbc>.sbav{--n:12}
+[data-motion=reduced] .intl,[data-motion=reduced] .intw,[data-motion=reduced] .appin .sbmid>*,[data-motion=reduced] .appin .sbc>.sbgear,[data-motion=reduced] .appin .sbc>.sbav{animation:none!important}
+[data-motion=reduced] .intl::before,[data-motion=reduced] .intl::after{animation:none}
 </style></head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -1751,14 +1774,36 @@ function AuthScreen({recover,onDone,onEnter}){
   ${(mo==='in'||mo==='reg')&&html`<button type="button" className="abt g" onClick=${goog}>Continuar con Google</button>`}
   <div className="alk">${mo==='in'?html`<${React.Fragment}><button type="button" onClick=${()=>go('reg')}>Crear cuenta</button><button type="button" onClick=${()=>go('forgot')}>Olvidé mi clave</button><//>`:mo==='rec'?null:html`<button type="button" onClick=${()=>go('in')}>Volver a iniciar sesión</button>`}</div>
  </form></div>`}
-function Splash({txt}){return html`<div className="auth ent" style=${bgS()}><div className="entc"><span className="spin"><${Ic} n="saw" s=${72}/></span>${txt&&html`<p>${txt}</p>`}</div></div>`}
+try{if(window.CSS&&CSS.registerProperty)CSS.registerProperty({name:'--r',syntax:'<length>',inherits:false,initialValue:'0px'})}catch(e){}
+function Splash(){AUTH.bootShown=true;return html`<div className="intov" role="status" aria-label="Cargando Reisy"><div className="intl st"><${Ic} n="saw" s=${44}/></div></div>`}
+function Intro({ready,onDone}){
+ const ov=useRef(),lg=useRef(),wm=useRef(),rg=useRef(),st=useRef(false),al=useRef(true),t0=useRef(Date.now()),skip=useRef(!!AUTH.bootShown);
+ useEffect(()=>{document.documentElement.dataset.intro='1';al.current=true;return()=>{al.current=false;delete document.documentElement.dataset.intro}},[]);
+ useEffect(()=>{if(!ready||st.current)return;st.current=true;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms)),end=()=>{delete document.documentElement.dataset.intro;if(al.current)onDone()};
+  (async()=>{
+   await sleep(Math.max(0,(skip.current?700:1250)-(Date.now()-t0.current)));if(!al.current)return;
+   const o=ov.current,l=lg.current,tg=[...document.querySelectorAll('.sbt,.sbfab')].find(e=>e.getBoundingClientRect().width>0),red=document.documentElement.dataset.motion==='reduced',mask=!!(window.CSS&&CSS.registerProperty);
+   if(red||!tg||!o||!l||!o.animate||!mask){delete document.documentElement.dataset.intro;if(o&&o.animate){const f=o.animate([{opacity:1},{opacity:0}],{duration:red?120:340,easing:'ease-out',fill:'forwards'});await f.finished.catch(()=>{})}end();return}
+   const r=tg.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,cx=innerWidth/2,cy=innerHeight/2,dx=tx-cx,dy=ty-cy,sc=r.width/88,lift=Math.min(90,Math.abs(dy)*.25+38),R=Math.hypot(Math.max(tx,innerWidth-tx),Math.max(ty,innerHeight-ty))+60;
+   l.classList.add('go');if(wm.current)wm.current.animate([{opacity:1,transform:'translate(-50%,0)'},{opacity:0,transform:'translate(-50%,8px)'}],{duration:200,easing:'ease-out',fill:'forwards'});
+   const hop=l.animate([{transform:'translate(-50%,-50%) translate(0px,0px) scale(1)'},{transform:'translate(-50%,-50%) translate('+dx*.5+'px,'+(dy*.5-lift)+'px) scale('+((1+sc)/2+.08)+')',offset:.5},{transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale('+sc+')'}],{duration:680,delay:140,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+   o.style.setProperty('--x',tx+'px');o.style.setProperty('--y',ty+'px');
+   await sleep(470);if(!al.current)return;
+   const rev=o.animate([{'--r':'0px'},{'--r':R+'px'}],{duration:1050,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+   await sleep(330);if(!al.current)return;
+   delete document.documentElement.dataset.intro;
+   if(rg.current){rg.current.style.left=tx+'px';rg.current.style.top=ty+'px';rg.current.animate([{transform:'translate(-50%,-50%) scale(.35)',opacity:.75},{transform:'translate(-50%,-50%) scale(7)',opacity:0}],{duration:950,easing:'cubic-bezier(.2,.7,.2,1)'})}
+   await hop.finished.catch(()=>{});l.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
+   await rev.finished.catch(()=>{});end()})()},[ready]);
+ return html`<${React.Fragment}><div className="intov" ref=${ov} aria-hidden="true"/><span className="intr" ref=${rg} aria-hidden="true"/><div className=${'intl'+(skip.current?' st':'')} ref=${lg} aria-hidden="true"><${Ic} n="saw" s=${44}/></div><div className=${'intw'+(skip.current?' st':'')} ref=${wm} aria-hidden="true"><b>Reisy</b><small>Aserradero Cojedes</small></div><//>`}
 function Root(){
- const [ph,setPh]=useState('boot'),[sess,setSess]=useState(null),[prof,setProf]=useState(null),[ds,setDs]=useState('idle'),[wait,setWait]=useState(true);
+ const [ph,setPh]=useState('boot'),[sess,setSess]=useState(null),[prof,setProf]=useState(null),[ds,setDs]=useState('idle'),[wait,setWait]=useState(true),[introOn,setIntroOn]=useState(true);
  useEffect(()=>{if(!SBC)return;
   SBC.auth.getSession().then(({data})=>{if(data.session){AUTH.user=data.session.user;setSess(data.session);setPh('app');setWait(false)}else setPh('auth')});
   const {data:sub}=SBC.auth.onAuthStateChange((ev,s)=>{
    if(ev==='PASSWORD_RECOVERY'){if(AUTH.hold)return;setPh('recover');return}
-   if(ev==='SIGNED_OUT'){AUTH.user=null;D0=null;setSess(null);setProf(null);setDs('idle');setPh('auth');return}
+   if(ev==='SIGNED_OUT'){AUTH.user=null;D0=null;AUTH.bootShown=false;setSess(null);setProf(null);setDs('idle');setIntroOn(true);setPh('auth');return}
    if(ev==='SIGNED_IN'&&s){AUTH.user=s.user;setSess(s);if(AUTH.hold)return;setPh(p=>{if(p==='auth'){setWait(true);setTimeout(()=>setWait(false),1400);return'app'}return p==='boot'?'app':p})}});
   return()=>sub.subscription.unsubscribe()},[]);
  const load=async()=>{const uid=AUTH.user&&AUTH.user.id;if(!uid)return;
@@ -1772,11 +1817,14 @@ function Root(){
  if(ph==='boot')return html`<${Splash}/>`;
  if(ph==='auth')return html`<${AuthScreen} onEnter=${goApp}/>`;
  if(ph==='recover')return html`<${AuthScreen} recover=${true} onDone=${()=>setTimeout(()=>setPh('app'),600)}/>`;
- const me=(prof&&prof.nombre)||'';
- if(wait||!prof||ds==='loading')return html`<${Splash} txt=${prof?'Bienvenido'+(me?', '+me:''):'Entrando…'}/>`;
- if(prof.estado==='pendiente'||prof.estado==='suspendido')return html`<${Gate} a=${{k:prof.estado==='pendiente'?'pending':'susp',me:{name:me},sb:SBC}}/>`;
- if(ds==='ok')return html`<div className="appin"><${App}/></div>`;
- return html`<div className="auth" style=${bgS()}><div className="acard"><h1>Reisy</h1><p className="asub">${ds==='err'?'No se pudieron leer los datos. Revisa tu conexión.':'Aún no hay datos de ventas cargados.'}</p>${prof.rol==='admin'?html`<p className="asub">Sube el archivo de datos iniciales (.json) para empezar.</p><${EmptyUp} onDone=${load}/>`:html`<p className="asub">El administrador debe cargarlos.</p>`}<button type="button" className="abt g" onClick=${()=>SBC.auth.signOut()}>Cerrar sesión</button></div></div>`}
+ const me=(prof&&prof.nombre)||'',ready=!!prof&&ds!=='loading';
+ let content=null;
+ if(ready){
+  if(prof.estado==='pendiente'||prof.estado==='suspendido')content=html`<${Gate} a=${{k:prof.estado==='pendiente'?'pending':'susp',me:{name:me},sb:SBC}}/>`;
+  else if(ds==='ok')content=html`<${App}/>`;
+  else content=html`<div className="auth" style=${bgS()}><div className="acard"><h1>Reisy</h1><p className="asub">${ds==='err'?'No se pudieron leer los datos. Revisa tu conexión.':'Aún no hay datos de ventas cargados.'}</p>${prof.rol==='admin'?html`<p className="asub">Sube el archivo de datos iniciales (.json) para empezar.</p><${EmptyUp} onDone=${load}/>`:html`<p className="asub">El administrador debe cargarlos.</p>`}<button type="button" className="abt g" onClick=${()=>SBC.auth.signOut()}>Cerrar sesión</button></div></div>`
+ }
+ return html`<${React.Fragment}>${content?html`<div className=${ds==='ok'&&ready?'appin':''}>${content}</div>`:null}${introOn?html`<${Intro} ready=${ready} onDone=${()=>setIntroOn(false)}/>`:null}<//>`}
 function EmptyUp({onDone}){const [m,setM]=useState('');const up=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.tx))throw 0;const {error}=await SBC.from('ventas_datos').upsert({id:'principal',datos:o,actualizado:new Date().toISOString()});if(error)throw error;onDone()}catch(x){setM('No se pudo guardar el archivo.')}};
  return html`<div><label className="abt" style=${{display:'block',textAlign:'center',cursor:'pointer'}}>Subir datos (.json)<input type="file" accept=".json,application/json" onChange=${up} style=${{display:'none'}}/></label>${m&&html`<div className="amsg er">${m}</div>`}</div>`}
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Root));
