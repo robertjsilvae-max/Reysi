@@ -665,6 +665,17 @@ html[data-intro] .sbmid>*,html[data-intro] .sbt,html[data-intro] .sbfab,html[dat
 .sbc>.sbgear{--n:11}.sbc>.sbav{--n:12}
 [data-motion=reduced] .intl,[data-motion=reduced] .intw,[data-motion=reduced] .appin .sbmid>*,[data-motion=reduced] .appin .sbc>.sbgear,[data-motion=reduced] .appin .sbc>.sbav{animation:none!important}
 [data-motion=reduced] .intl::before,[data-motion=reduced] .intl::after{animation:none}
+
+/* ===== v33: carga con sierra girando, virutas y fondo con brillo discreto ===== */
+.intov{background:radial-gradient(circle at 50% 50%,rgba(224,180,114,.2) 0,rgba(130,90,58,.18) 130px,rgba(62,43,31,.09) 260px,transparent 400px),linear-gradient(180deg,#1f1611 0%,#120d09 100%)}
+.intl{width:96px;height:96px;background:radial-gradient(circle at 35% 28%,#3b2c20 0%,#1a130d 72%);border:1px solid rgba(232,214,174,.3);color:#EAD49E;box-shadow:0 0 0 12px rgba(12,8,6,.5),0 0 46px 12px rgba(10,7,5,.75),0 20px 40px -14px rgba(0,0,0,.85)}
+.intl::before,.intl::after{display:none}
+.intsaw{display:grid;place-items:center;filter:drop-shadow(0 0 6px rgba(232,200,140,.35))}
+.ints{position:fixed;left:calc(50% + 44px);top:50%;width:0;height:0;z-index:301;pointer-events:none}
+.ints i{position:absolute;left:0;top:0}
+.intc{border-radius:2px 5px 2px 4px;background:linear-gradient(135deg,#E6C991,#B3834B)}
+.intk{border-radius:50%;background:#FFD488;box-shadow:0 0 7px 1px rgba(255,186,92,.95)}
+.intw{top:calc(50% + 74px)}
 </style></head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -1348,7 +1359,7 @@ function useAccess(){
   }catch(e){if(!dead)setSt({k:'error'})}})();
   return()=>{dead=true;ch&&SBC.removeChannel(ch)}},[n]);
  return{...st,retry:()=>{setSt({k:'loading'});setN(x=>x+1)}}}
-function Gate({a,none}){const m=a.me||{},k=none?'none':a.k,
+function Gate({a,none}){if(!none&&a.k==='loading')return null;const m=a.me||{},k=none?'none':a.k,
  T={loading:['Verificando tu cuenta…','Un momento, por favor.'],noid:['Necesitas iniciar sesión','No pude identificar tu cuenta. Abre este enlace con una cuenta de Claude que tenga acceso al documento.'],pending:['Acceso pendiente','Tu cuenta quedó registrada. El administrador debe habilitar tus apartados; esta pantalla se actualiza sola.'],none:['Sin apartados habilitados','Tu cuenta aún no tiene apartados activos. Pide al administrador que te habilite.'],susp:['Cuenta suspendida','El administrador suspendió tu acceso.'],error:['No se pudo verificar tu acceso','Revisa tu conexión e inténtalo de nuevo.']}[k]||['Inicio de sesión',''];
  return html`<div className="gate"><div className="gcard" role="status"><div className="gav">${m.avatarUrl?html`<img src=${m.avatarUrl} alt=""/>`:null}</div><h1>${T[0]}</h1>${m.name?html`<p><b>${m.name}</b></p>`:null}<p>${T[1]}</p>${k==='loading'?html`<div className="gspin" aria-hidden="true"/>`:null}${k==='error'||k==='noid'?html`<div><button type="button" className="abtn" onClick=${a.retry}>Reintentar</button></div>`:null}${a.sb?html`<div><button type="button" className="abtn g" onClick=${()=>a.sb.auth.signOut()}>Cerrar sesión</button></div>`:null}</div></div>`}
 function SessionChip({a}){const m=a.me||{};return html`<div className="ses">${m.avatarUrl?html`<img src=${m.avatarUrl} alt=""/>`:null}<div><b>${a.k==='local'?'Modo local':(m.name||'Tu cuenta')}</b><small>${a.k==='local'?'Sin control de acceso en esta vista':a.admin?'Administrador · acceso total':cgL(a)}</small></div>${a.sb?html`<button type="button" className="abtn g" onClick=${()=>a.sb.auth.signOut()}>Salir</button>`:null}</div>`}
@@ -1595,6 +1606,7 @@ function App(){
  const acc=useAccess(),secOK=k=>acc.k==='local'||(acc.k==='ok'&&!!(acc.admin||(acc.perms.s||{})[k])),actOK=k=>acc.k==='local'||(acc.k==='ok'&&!!(acc.admin||(acc.perms.a||{})[k])),[fs,setFs]=useState(null),[mot,setMot]=useState(()=>{try{return localStorage.getItem('ventas.motion')==='reduced'?'reduced':'full'}catch(e){return'full'}}),[appM,setAppM]=useState(()=>{try{return (m=>m==='c'||m==='i'?m:'a')(localStorage.getItem('ventas.mode'))}catch(e){return'a'}}),[tab,setTab]=useState(()=>{try{return (m=>m==='c'?'cat':m==='i'?'ireg':'gen')(localStorage.getItem('ventas.mode'))}catch(e){return'gen'}}),[th,setTh]=useState(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),[q,setQ]=useState(''),[from,setFrom]=useState(D0.tx[0][0]),[to,setTo]=useState(D0.tx[D0.tx.length-1][0]),[sel,setSel]=useState({}),[mode,setMode]=useState('$'),[fcOn,setFc]=useState(true),[ld,setLd]=useState(true),[dl,setDl]=useState(null),[msg,setMsg]=useState(''),[data,setData]=useState(D0),[pres,setPres]=useState(false),[up,setUp]=useState(false),[cfg,setCfg]=useState(false),[pf,setPf]=useState(false),[sv,setSv]=useState({fac:'new',ireg:'rola',iinv:'disp'}),[gq,setGq]=useState(null),[rs,setRs]=useState({sc:'m',pk:null,un:'all',ex:false,cl:0}),[fgo,setFgo]=useState(null),[drag,setDrag]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState(null),[pend,setPend]=useState(null),[wp,setWp]=useState({i:0,p:null}),[dir,setDir]=useState(1),[intro,setIntro]=useState(true),[topC,setTopC]=useState(null),[topP,setTopP]=useState(null),[unit,setUnit]=useState('all'),[files,setFiles]=useState([]),[dbOk,setDbOk]=useState(true),[act,setAct]=useState('base'),[issued,setIssued]=useState([]),[pfs,setPfs]=useState({}),pfsR=useRef({});
  const D=useMemo(()=>mergeInv(data,issued),[data,issued]),MIN=D.tx[0][0],MAX=D.tx[D.tx.length-1][0],fr=useRef();
  useEffect(()=>{document.documentElement.dataset.theme=th},[th]);
+ useEffect(()=>{AUTH.appReady=acc.k!=='loading'&&!ld},[acc.k,ld]);
  useEffect(()=>{const t=setTimeout(()=>setLd(false),450);try{(window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).then(x=>setDl(x||null)).catch(()=>{})}catch(e){}return()=>clearTimeout(t)},[]);
  const onFile=async(file,force)=>{if(!file||!actOK('cargar'))return;setBusy(true);setNote(null);setUp(true);
   try{const r=await parseFile(file,force);
@@ -1775,17 +1787,31 @@ function AuthScreen({recover,onDone,onEnter}){
   <div className="alk">${mo==='in'?html`<${React.Fragment}><button type="button" onClick=${()=>go('reg')}>Crear cuenta</button><button type="button" onClick=${()=>go('forgot')}>Olvidé mi clave</button><//>`:mo==='rec'?null:html`<button type="button" onClick=${()=>go('in')}>Volver a iniciar sesión</button>`}</div>
  </form></div>`}
 try{if(window.CSS&&CSS.registerProperty)CSS.registerProperty({name:'--r',syntax:'<length>',inherits:false,initialValue:'0px'})}catch(e){}
-function Splash(){AUTH.bootShown=true;return html`<div className="intov" role="status" aria-label="Cargando Reisy"><div className="intl st"><${Ic} n="saw" s=${44}/></div></div>`}
-function Intro({ready,onDone}){
- const ov=useRef(),lg=useRef(),wm=useRef(),rg=useRef(),st=useRef(false),al=useRef(true),t0=useRef(Date.now()),skip=useRef(!!AUTH.bootShown);
- useEffect(()=>{document.documentElement.dataset.intro='1';al.current=true;return()=>{al.current=false;delete document.documentElement.dataset.intro}},[]);
+function Splash(){AUTH.bootShown=true;return html`<div className="intov" role="status" aria-label="Cargando Reisy"><div className="intl st"><span className="intsaw"><${Ic} n="saw" s=${54}/></span></div></div>`}
+function Intro({ready,wantApp,onDone}){
+ const ov=useRef(),lg=useRef(),wm=useRef(),rg=useRef(),ic=useRef(),sk=useRef(),spin=useRef(null),on=useRef(true),st=useRef(false),al=useRef(true),t0=useRef(Date.now()),skip=useRef(!!AUTH.bootShown);
+ useEffect(()=>{document.documentElement.dataset.intro='1';AUTH.appReady=false;al.current=true;return()=>{al.current=false;on.current=false;delete document.documentElement.dataset.intro}},[]);
+ // giro de la sierra + virutas y chispas hacia la derecha mientras carga
+ useEffect(()=>{const el=ic.current,c=sk.current;if(!el||!el.animate||document.documentElement.dataset.motion==='reduced')return;
+  spin.current=el.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1000,iterations:Infinity,easing:'linear'});
+  let tm;const emit=()=>{if(!c||!c.animate)return;const chip=Math.random()<.55,e=document.createElement('i'),dx=70+Math.random()*120,dy=10+Math.random()*70,rot=Math.random()*600-200,sz=chip?4+Math.random()*4:2+Math.random()*2.2;
+   e.className=chip?'intc':'intk';e.style.width=(chip?sz*2:sz)+'px';e.style.height=sz+'px';c.appendChild(e);
+   const a=e.animate([{transform:'translate(0px,0px) rotate(0deg)',opacity:1},{transform:'translate('+dx*.55+'px,'+(dy*.2-22)+'px) rotate('+rot*.5+'deg)',opacity:1,offset:.42},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg)',opacity:0}],{duration:650+Math.random()*450,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});a.onfinish=()=>e.remove()};
+  const tick=()=>{if(!on.current||!al.current)return;emit();if(Math.random()<.3)emit();tm=setTimeout(tick,260+Math.random()*460)};tm=setTimeout(tick,500);
+  return()=>{clearTimeout(tm)}},[]);
  useEffect(()=>{if(!ready||st.current)return;st.current=true;
   const sleep=ms=>new Promise(r=>setTimeout(r,ms)),end=()=>{delete document.documentElement.dataset.intro;if(al.current)onDone()};
   (async()=>{
-   await sleep(Math.max(0,(skip.current?700:1250)-(Date.now()-t0.current)));if(!al.current)return;
+   await sleep(Math.max(0,(skip.current?1200:1700)-(Date.now()-t0.current)));
+   if(wantApp){const t1=Date.now();while(!AUTH.appReady&&Date.now()-t1<10000&&al.current)await sleep(60)}
+   if(!al.current)return;
+   on.current=false;
+   const sp=spin.current;
+   if(sp){const ct=Number(sp.currentTime)||0,ang=(ct%1000)/1000*360;sp.cancel();spin.current=null;if(ic.current&&ic.current.animate){const f=ic.current.animate([{transform:'rotate('+ang+'deg)'},{transform:'rotate('+(ang>200?720:360)+'deg)'}],{duration:ang>200?800:600,easing:'cubic-bezier(.2,.8,.25,1)',fill:'forwards'});await f.finished.catch(()=>{})}}
+   if(!al.current)return;
    const o=ov.current,l=lg.current,tg=[...document.querySelectorAll('.sbt,.sbfab')].find(e=>e.getBoundingClientRect().width>0),red=document.documentElement.dataset.motion==='reduced',mask=!!(window.CSS&&CSS.registerProperty);
-   if(red||!tg||!o||!l||!o.animate||!mask){delete document.documentElement.dataset.intro;if(o&&o.animate){const f=o.animate([{opacity:1},{opacity:0}],{duration:red?120:340,easing:'ease-out',fill:'forwards'});await f.finished.catch(()=>{})}end();return}
-   const r=tg.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,cx=innerWidth/2,cy=innerHeight/2,dx=tx-cx,dy=ty-cy,sc=r.width/88,lift=Math.min(90,Math.abs(dy)*.25+38),R=Math.hypot(Math.max(tx,innerWidth-tx),Math.max(ty,innerHeight-ty))+60;
+   if(red||!tg||!o||!l||!o.animate||!mask){delete document.documentElement.dataset.intro;if(o&&o.animate){const f=o.animate([{opacity:1},{opacity:0}],{duration:red?120:340,easing:'ease-out',fill:'forwards'});if(l)l.animate([{opacity:1},{opacity:0}],{duration:red?120:340,fill:'forwards'});if(wm.current)wm.current.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});await f.finished.catch(()=>{})}end();return}
+   const r=tg.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,cx=innerWidth/2,cy=innerHeight/2,dx=tx-cx,dy=ty-cy,sc=r.width/96,lift=Math.min(90,Math.abs(dy)*.25+38),R=Math.hypot(Math.max(tx,innerWidth-tx),Math.max(ty,innerHeight-ty))+60;
    l.classList.add('go');if(wm.current)wm.current.animate([{opacity:1,transform:'translate(-50%,0)'},{opacity:0,transform:'translate(-50%,8px)'}],{duration:200,easing:'ease-out',fill:'forwards'});
    const hop=l.animate([{transform:'translate(-50%,-50%) translate(0px,0px) scale(1)'},{transform:'translate(-50%,-50%) translate('+dx*.5+'px,'+(dy*.5-lift)+'px) scale('+((1+sc)/2+.08)+')',offset:.5},{transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale('+sc+')'}],{duration:680,delay:140,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
    o.style.setProperty('--x',tx+'px');o.style.setProperty('--y',ty+'px');
@@ -1796,14 +1822,14 @@ function Intro({ready,onDone}){
    if(rg.current){rg.current.style.left=tx+'px';rg.current.style.top=ty+'px';rg.current.animate([{transform:'translate(-50%,-50%) scale(.35)',opacity:.75},{transform:'translate(-50%,-50%) scale(7)',opacity:0}],{duration:950,easing:'cubic-bezier(.2,.7,.2,1)'})}
    await hop.finished.catch(()=>{});l.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
    await rev.finished.catch(()=>{});end()})()},[ready]);
- return html`<${React.Fragment}><div className="intov" ref=${ov} aria-hidden="true"/><span className="intr" ref=${rg} aria-hidden="true"/><div className=${'intl'+(skip.current?' st':'')} ref=${lg} aria-hidden="true"><${Ic} n="saw" s=${44}/></div><div className=${'intw'+(skip.current?' st':'')} ref=${wm} aria-hidden="true"><b>Reisy</b><small>Aserradero Cojedes</small></div><//>`}
+ return html`<${React.Fragment}><div className="intov" ref=${ov} aria-hidden="true"/><span className="intr" ref=${rg} aria-hidden="true"/><i className="ints" ref=${sk} aria-hidden="true"/><div className=${'intl'+(skip.current?' st':'')} ref=${lg} aria-hidden="true"><span className="intsaw" ref=${ic}><${Ic} n="saw" s=${54}/></span></div><div className=${'intw'+(skip.current?' st':'')} ref=${wm} aria-hidden="true"><b>Reisy</b><small>Aserradero Cojedes</small></div><//>`}
 function Root(){
  const [ph,setPh]=useState('boot'),[sess,setSess]=useState(null),[prof,setProf]=useState(null),[ds,setDs]=useState('idle'),[wait,setWait]=useState(true),[introOn,setIntroOn]=useState(true);
  useEffect(()=>{if(!SBC)return;
   SBC.auth.getSession().then(({data})=>{if(data.session){AUTH.user=data.session.user;setSess(data.session);setPh('app');setWait(false)}else setPh('auth')});
   const {data:sub}=SBC.auth.onAuthStateChange((ev,s)=>{
    if(ev==='PASSWORD_RECOVERY'){if(AUTH.hold)return;setPh('recover');return}
-   if(ev==='SIGNED_OUT'){AUTH.user=null;D0=null;AUTH.bootShown=false;setSess(null);setProf(null);setDs('idle');setIntroOn(true);setPh('auth');return}
+   if(ev==='SIGNED_OUT'){AUTH.user=null;D0=null;AUTH.bootShown=false;AUTH.appReady=false;setSess(null);setProf(null);setDs('idle');setIntroOn(true);setPh('auth');return}
    if(ev==='SIGNED_IN'&&s){AUTH.user=s.user;setSess(s);if(AUTH.hold)return;setPh(p=>{if(p==='auth'){setWait(true);setTimeout(()=>setWait(false),1400);return'app'}return p==='boot'?'app':p})}});
   return()=>sub.subscription.unsubscribe()},[]);
  const load=async()=>{const uid=AUTH.user&&AUTH.user.id;if(!uid)return;
@@ -1817,14 +1843,14 @@ function Root(){
  if(ph==='boot')return html`<${Splash}/>`;
  if(ph==='auth')return html`<${AuthScreen} onEnter=${goApp}/>`;
  if(ph==='recover')return html`<${AuthScreen} recover=${true} onDone=${()=>setTimeout(()=>setPh('app'),600)}/>`;
- const me=(prof&&prof.nombre)||'',ready=!!prof&&ds!=='loading';
+ const me=(prof&&prof.nombre)||'',ready=!!prof&&ds!=='loading',wantApp=ready&&ds==='ok'&&prof.estado==='activo';
  let content=null;
  if(ready){
   if(prof.estado==='pendiente'||prof.estado==='suspendido')content=html`<${Gate} a=${{k:prof.estado==='pendiente'?'pending':'susp',me:{name:me},sb:SBC}}/>`;
   else if(ds==='ok')content=html`<${App}/>`;
   else content=html`<div className="auth" style=${bgS()}><div className="acard"><h1>Reisy</h1><p className="asub">${ds==='err'?'No se pudieron leer los datos. Revisa tu conexión.':'Aún no hay datos de ventas cargados.'}</p>${prof.rol==='admin'?html`<p className="asub">Sube el archivo de datos iniciales (.json) para empezar.</p><${EmptyUp} onDone=${load}/>`:html`<p className="asub">El administrador debe cargarlos.</p>`}<button type="button" className="abt g" onClick=${()=>SBC.auth.signOut()}>Cerrar sesión</button></div></div>`
  }
- return html`<${React.Fragment}>${content?html`<div className=${ds==='ok'&&ready?'appin':''}>${content}</div>`:null}${introOn?html`<${Intro} ready=${ready} onDone=${()=>setIntroOn(false)}/>`:null}<//>`}
+ return html`<${React.Fragment}>${content?html`<div className=${ds==='ok'&&ready?'appin':''}>${content}</div>`:null}${introOn?html`<${Intro} ready=${ready} wantApp=${wantApp} onDone=${()=>setIntroOn(false)}/>`:null}<//>`}
 function EmptyUp({onDone}){const [m,setM]=useState('');const up=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.tx))throw 0;const {error}=await SBC.from('ventas_datos').upsert({id:'principal',datos:o,actualizado:new Date().toISOString()});if(error)throw error;onDone()}catch(x){setM('No se pudo guardar el archivo.')}};
  return html`<div><label className="abt" style=${{display:'block',textAlign:'center',cursor:'pointer'}}>Subir datos (.json)<input type="file" accept=".json,application/json" onChange=${up} style=${{display:'none'}}/></label>${m&&html`<div className="amsg er">${m}</div>`}</div>`}
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Root));
