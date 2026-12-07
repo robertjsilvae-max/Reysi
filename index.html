@@ -676,6 +676,102 @@ html[data-intro] .sbmid>*,html[data-intro] .sbt,html[data-intro] .sbfab,html[dat
 .intc{border-radius:2px 5px 2px 4px;background:linear-gradient(135deg,#E6C991,#B3834B)}
 .intk{border-radius:50%;background:#FFD488;box-shadow:0 0 7px 1px rgba(255,186,92,.95)}
 .intw{top:calc(50% + 74px)}
+
+/* ===== v34: tono de la barra en toda la interfaz + Clientes nuevo ===== */
+:root[data-theme="dark"]{--bg:#120d09;--card:rgba(48,35,26,.6);--ink:#F3EBDD;--line:rgba(255,255,255,.12);--gold:#E4CB92;--acc:#E4CB92;--sh1:rgba(0,0,0,.3);--sh2:rgba(0,0,0,.6);--rb1:rgba(255,255,255,.36);--rb2:rgba(255,255,255,.07);--rbb:rgba(255,255,255,.24)}
+:root[data-theme="dark"] .card{background:linear-gradient(180deg,rgba(74,54,39,.58) 0%,rgba(32,23,17,.7) 55%,rgba(20,15,11,.78) 100%);border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 22px 50px -26px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25)}
+:root[data-theme="dark"] .greet{background:linear-gradient(180deg,rgba(74,54,39,.55),rgba(24,17,12,.7));border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.wv{display:inline-block;transform-origin:70% 70%;animation:wv 2.2s .9s ease-in-out 1}
+@keyframes wv{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.card.hero,:root[data-theme="dark"] .card.hero{background:linear-gradient(155deg,rgba(228,162,94,.72) 0%,rgba(162,100,52,.6) 52%,rgba(104,64,34,.64) 100%);border-color:rgba(255,216,166,.4);box-shadow:inset 0 1px 0 rgba(255,238,208,.4),0 26px 58px -26px rgba(214,134,62,.6);color:#FFF6E8}
+.hero .mut,.hero .kt,.hero small,.hero .rsb{color:rgba(255,246,232,.84)!important}
+.hero .kic{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#FFF1DA}
+.kar.wh{background:#fff;color:#2b1a10;border-color:transparent;width:30px;height:30px;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.kar.wh:active{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){.rst,.rcm,.rdn,.cq{transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}.rst:hover,.rcm:hover,.rdn:hover,.cq:not(.cq-tb):hover{transform:translateY(-3px)}.kar.wh:hover{transform:scale(1.08)}}
+.fi .rg>.card,.ciq .cq{animation:cardin 560ms calc(var(--i,0)*70ms) var(--ease-out) backwards}
+@keyframes cardin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.rg>.card:nth-child(1){--i:0}.rg>.card:nth-child(2){--i:1}.rg>.card:nth-child(3){--i:2}.rg>.card:nth-child(4){--i:3}.rg>.card:nth-child(5){--i:4}.rg>.card:nth-child(6){--i:5}.rg>.card:nth-child(7){--i:6}.rg>.card:nth-child(8){--i:7}
+.rst .chip.up,.rst .chip.dn{border:0}
+.rst .chip.up{color:#6FE0A0;background:rgba(80,200,130,.16)}.rst .chip.dn{color:#FF9E94;background:rgba(240,90,70,.16)}
+.hero .chip.up,.hero .chip.dn{color:#fff;background:rgba(255,255,255,.2)}
+/* barras: cilindros de cristal */
+.rbw{max-width:30px}
+.rbr{border-radius:999px 999px 8px 8px!important;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.34) 38%,rgba(255,255,255,.08) 100%),linear-gradient(180deg,var(--rb1),var(--rb2))!important;border-color:rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -12px rgba(0,0,0,.6)!important}
+.rbs{background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 42%),linear-gradient(180deg,#FFD9A0,#F2A24F 52%,#B86A25)!important;box-shadow:0 0 22px rgba(242,162,79,.5)}
+.rb:hover .rbs{opacity:.7}.rb[aria-pressed=true] .rbs{opacity:1}
+.rb:hover .rbt{opacity:1;transform:translate(-50%,0)}
+.rbt{background:#fff!important;color:#2b1a10!important;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.dns circle{filter:drop-shadow(0 0 5px rgba(0,0,0,.35))}
+.dnu li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;transition:background-color 160ms ease}
+@media(hover:hover) and (pointer:fine){.dnu li:hover{background:rgba(255,255,255,.07)}}
+/* Clientes */
+.ciq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.cq-h{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.cq-t{margin:0;font:700 1.55rem Figtree,system-ui,sans-serif;letter-spacing:-.02em;color:#F4F0E8;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.cq-l{grid-column:span 5;display:grid;gap:16px;align-content:start}.cq-r{grid-column:span 7;display:grid;gap:16px;align-content:start}
+.cq-gt{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}.cq-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cq{padding:16px 18px;display:grid;gap:10px;align-content:start;min-width:0}
+.cq-tb{grid-column:1/-1;padding:16px 18px}
+.cq-feat{gap:14px;padding:18px}
+.cq-tags{display:flex;gap:8px;flex-wrap:wrap}.cq-tag{padding:3px 10px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#FFF6E8}.cq-tag.on{background:rgba(80,200,130,.28)}.cq-tag.off{background:rgba(240,90,70,.28)}
+.cq-id{display:flex;align-items:center;gap:14px}.cq-nm{font:700 1.2rem/1.2 Figtree,system-ui,sans-serif;color:#fff}.cq-sub{font-size:.84rem;color:rgba(255,246,232,.85)}
+.cav{display:inline-grid;place-items:center;flex:none;border-radius:50%;color:#fff;font-weight:700;letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 14px -6px rgba(0,0,0,.6)}
+.cq-spk{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.14)}
+.cq-spkh{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:rgba(255,246,232,.85);margin-bottom:6px}.cq-spkh b{font-weight:700}.cq-spkh b.up{color:#B8F5D0}.cq-spkh b.dn{color:#FFC1B8}
+.cq-spk svg{display:block;width:100%;height:46px;overflow:visible}.spl{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:spd 1100ms .25s var(--ease-out) forwards}
+@keyframes spd{to{stroke-dashoffset:0}}
+.cq-chips{display:flex;flex-wrap:wrap;gap:6px}.cq-chip{padding:4px 10px;border-radius:999px;font-size:.74rem;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.16);color:#FFF6E8}
+.cq-act{display:flex;gap:8px;flex-wrap:wrap}
+.wbtn,.gbtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;cursor:pointer;font:700 .86rem Figtree,system-ui,sans-serif;transition:transform 140ms var(--ease-out),background-color 200ms ease}
+.wbtn{background:#fff;color:#2b1a10;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}.gbtn{background:rgba(0,0,0,.22);color:#FFF6E8;border:1px solid rgba(255,255,255,.22)}
+.wbtn:active,.gbtn:active{transform:scale(.97)}.wbtn:disabled{opacity:.5;cursor:default}.wbtn:focus-visible,.gbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cq-dt{margin-top:2px;padding:10px;border-radius:16px;background:rgba(0,0,0,.22);animation:cardin 320ms var(--ease-out) both}
+.cq-n{font:700 1.6rem/1.1 Figtree,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cq-ch{display:flex;justify-content:space-between;gap:8px}
+.liq{position:relative}.liq svg{display:block;width:100%;height:auto;overflow:visible}
+.lqg{stroke:rgba(255,255,255,.1);stroke-dasharray:3 4}.lqt{fill:rgba(243,235,221,.6);font-size:11px;font-family:Figtree,system-ui,sans-serif}
+.lql{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:spd 1400ms .2s var(--ease-out) forwards}.lql.la{stroke:#F59E55}.lql.lb{stroke:#7BB6FF;animation-delay:.35s}
+.lqf{opacity:0;animation:lqf 800ms .9s ease-out forwards}@keyframes lqf{to{opacity:1}}
+.lqv{stroke:rgba(255,255,255,.35)}.lqd{stroke:#1a120d;stroke-width:2}.lqd.la{fill:#F59E55}.lqd.lb{fill:#7BB6FF}
+.lqp{position:absolute;top:6px;transform:translateX(-50%);display:grid;gap:2px;padding:8px 10px;border-radius:12px;background:rgba(14,10,7,.9);border:1px solid rgba(255,255,255,.16);font-size:.72rem;white-space:nowrap;pointer-events:none;box-shadow:0 12px 26px -10px rgba(0,0,0,.8)}
+.lqp i,.lql2 i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.la{--c:#F59E55}.lb{--c:#7BB6FF}.lqp i.la,.lql2 i.la{background:#F59E55}.lqp i.lb,.lql2 i.lb{background:#7BB6FF}
+.lql2{display:flex;gap:16px;justify-content:center;font-size:.76rem;color:var(--mut);margin-top:4px}
+.gq{position:relative;margin-top:4px}.gq svg{display:block;width:100%;max-width:230px;margin:0 auto}
+.gt{fill:none;stroke:rgba(255,255,255,.12);stroke-width:12;stroke-linecap:round}.gf{fill:none;stroke:#5BD493;stroke-width:12;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(91,212,147,.5));animation:gsw 1200ms .25s var(--ease-out) forwards}
+@keyframes gsw{to{stroke-dashoffset:calc(1 - var(--p))}}
+.gv{position:absolute;left:0;right:0;bottom:6px;text-align:center}.gv b{font:700 1.7rem Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cq-top{display:grid;gap:12px;margin-top:6px}.cq-tr{all:unset;box-sizing:border-box;display:grid;gap:6px;cursor:pointer;padding:6px 8px;margin:-6px -8px;border-radius:12px;transition:background-color 160ms ease}
+@media(hover:hover) and (pointer:fine){.cq-tr:hover{background:rgba(255,255,255,.07)}}
+.cq-tr:focus-visible{outline:2px solid var(--gold)}.cq-trl{display:flex;justify-content:space-between;gap:8px;font-size:.82rem}.cq-trl b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cq-trl em{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
+.cq-bar{display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}.cq-bar i{display:block;height:100%;border-radius:inherit;background:#F59E55;transform-origin:left center;animation:bgr 900ms var(--ease-out) backwards}.cq-bar.sm{width:96px;height:5px}
+@keyframes bgr{from{transform:scaleX(0)!important}}
+.cq-th{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:10px}.cq-th>div:first-child{margin-right:auto}
+.cq-pills{display:flex;gap:6px;flex-wrap:wrap}.cq-pills button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.8rem;font-weight:600;color:var(--ink);transition:background-color 200ms ease,color 200ms ease,transform 140ms var(--ease-out)}
+.cq-pills button em{font-style:normal;font-size:.7rem;opacity:.7}.cq-pills button[aria-pressed=true]{background:#F7F2E9;color:#1d1a16;border-color:transparent}.cq-pills button:active{transform:scale(.96)}.cq-pills button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cq-sr{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--mut)}.cq-sr input{all:unset;width:150px;color:var(--ink);font-size:.84rem}.cq-sr:focus-within{border-color:rgba(255,255,255,.4)}
+.cq-t2 td,.cq-t2 th{padding:10px 10px;white-space:nowrap}
+.cq-row{cursor:pointer;animation:cardin 380ms calc(var(--r,0)*30ms) var(--ease-out) backwards;transition:background-color 160ms ease}
+@media(hover:hover) and (pointer:fine){.cq-row:hover{background:rgba(255,255,255,.07)}}
+.cq-row.sel{background:rgba(245,158,85,.14);box-shadow:inset 3px 0 0 #F59E55}.cq-row:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.cq-cl{display:inline-flex;align-items:center;gap:10px}.cq-pr{display:inline-flex;align-items:center;gap:8px}.cq-pr em{font-style:normal;font-size:.78rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.cq-sg{padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.1)}.cq-sg.frecuente{background:rgba(245,158,85,.22);color:#FFC48A}.cq-sg.regular{background:rgba(123,182,255,.2);color:#A9D0FF}.cq-sg.nuevo{background:rgba(91,212,147,.2);color:#9CE9BF}.cq-sg.inactivo{background:rgba(240,90,70,.2);color:#FFA59A}
+.cq-more{display:flex;justify-content:center;margin-top:12px}
+@media(max-width:1100px){.cq-l,.cq-r{grid-column:1/-1}.cq-gt{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cq-gt,.cq-two{grid-template-columns:1fr}.cq-t{font-size:1.25rem}.cq-sr input{width:100px}}
+[data-motion=reduced] .ciq .cq,[data-motion=reduced] .fi .rg>.card,[data-motion=reduced] .cq-row,[data-motion=reduced] .spl,[data-motion=reduced] .lql,[data-motion=reduced] .lqf,[data-motion=reduced] .gf,[data-motion=reduced] .cq-bar i,[data-motion=reduced] .wv{animation:none!important;opacity:1;stroke-dashoffset:0}
+
+/* ===== v34: pulido general y microinteracciones ===== */
+:root[data-theme="dark"] .at tbody tr{transition:background-color 160ms ease}
+@media(hover:hover) and (pointer:fine){:root[data-theme="dark"] .at tbody tr:hover{background:rgba(255,255,255,.06)}.btn:not(:disabled):hover{transform:translateY(-1px)}}
+.btn{transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease,box-shadow 200ms ease}
+.btn:not(:disabled):active{transform:scale(.97)}
+.ai:focus,.fin:focus,.topin:focus{border-color:rgba(255,255,255,.45)!important;box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+.fi>.grid>.card,.fi>.card{animation:cardin 520ms var(--ease-out) backwards}
+.fi>.grid>.card:nth-child(2){animation-delay:70ms}.fi>.grid>.card:nth-child(3){animation-delay:140ms}.fi>.grid>.card:nth-child(4){animation-delay:210ms}
+.mtag{transition:background-color 200ms ease}
+.rg .rv,.cq-n{text-shadow:0 1px 12px rgba(0,0,0,.25)}
+[data-motion=reduced] .fi>.grid>.card,[data-motion=reduced] .fi>.card{animation:none!important}
 </style></head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -870,7 +966,7 @@ function Res({D,ql,rs,setRs,go}){
  if(!rows.length)return html`<div className="card rounded-2xl p-8 text-center mut">Ningún cliente ni producto coincide con la búsqueda.</div>`;
  const xl=()=>setRs(r=>({...r,ex:false}));
  return html`<div className="rg">
-  <div className="card rst"><div className="kh"><span className="kic"><${Ic} n="dollar" s=${16}/></span><h2 className="kt">Ingresos</h2></div><div className="rv"><${Num} v=${tot} f=${$}/></div><div key=${per+n} className="mut text-sm rsb">${per} · ${NI(n)} transacciones</div></div>
+  <div className="card rst hero"><div className="kh"><span className="kic"><${Ic} n="dollar" s=${16}/></span><h2 className="kt">Ingresos</h2><button type="button" className="kar go np wh" onClick=${()=>go('fac','hist')} aria-label="Ir al historial de facturación"><${Ic} n="arrow" s=${14}/></button></div><div className="rv"><${Num} v=${tot} f=${$}/></div><div key=${per+n} className="mut text-sm rsb">${per} · ${NI(n)} transacciones</div></div>
   <div className="card rst"><div className="kh"><span className="kic"><${Ic} n="trend" s=${16}/></span><h2 className="kt">Rendimiento</h2></div>
    <div className="rv">${diff==null?html`<span className="mut">—</span>`:html`<div className="rv2"><${Num} v=${diff} f=${fd}/><span className=${'chip '+(pc>=0?'up':'dn')}><${Ic} n=${pc>=0?'up':'dn'} s=${14}/><${Num} v=${pc} f=${fp}/></span></div>`}</div>
    <div key=${ref+sc+(pv==null)} className="mut text-sm rsb">${diff==null?'Sin datos del '+SN[sc]+' anterior':LL[sc](ref)+' vs. '+LL[sc](pvK)+' ('+$(pv)+')'}</div></div>
@@ -1218,9 +1314,10 @@ function Almacen({tab,can,rmIn,feIn,onRm,onFe,gq}){
  if(tab==='ireg')return html`<div className="card rounded-2xl p-5 grid gap-4"><h3 className="h3 m-0">Registro de inventario</h3>${note}<div className="seg np" role="group" aria-label="Qué se registra"><button type="button" aria-pressed=${rm==='rem'} onClick=${()=>chRm('rem')}>Remesas</button><button type="button" aria-pressed=${rm==='rola'} onClick=${()=>chRm('rola')}>Rolas procesadas</button><button type="button" aria-pressed=${rm==='prod'} onClick=${()=>chRm('prod')}>Producto procesado</button></div>${rm==='rem'?html`<${Remesas} rems=${rems} cw=${cw} flash=${flash} adm=${adm}/>`:html`<${PaqForm} key=${kf+rm} tipoIn=${rm} rems=${rems} onSave=${create} can=${cw}/>`}</div>`;
  if(paq===null)return html`<div className="card rounded-2xl p-5 mut">Cargando inventario…</div>`;
  const T=totP(lst.filter(p=>p.estado!=='vendido')),hasR=lst.some(p=>p.tipo==='rola');
- if(tab==='iinv')return html`<div className="card rounded-2xl p-5 grid gap-3"><div className="flex flex-wrap items-center gap-3"><h3 className="h3 m-0 mr-auto">Inventario <span className="mut text-sm">· ${T.n} paquetes · ${T.u} und · ${f3(T.v)} m³${hasR?' · 605: '+f3(T.v6):''}${fe!=='disp'?' · sin contar vendidos':''}</span></h3></div>${filt}${note}
+ const Tt=totP(all),sold=(paq||[]).filter(p=>p.estado==='vendido').length;
+ if(tab==='iinv')return html`<div className="grid gap-6"><${KpiRow} items=${[{ic:'pkg',t:'Paquetes disponibles',v:html`<${Num} v=${Tt.n} f=${NI}/>`,s:'en inventario ahora'},{ic:'list',t:'Unidades',v:html`<${Num} v=${Tt.u} f=${NI}/>`,s:'piezas disponibles'},{ic:'scale',t:'Volumen (m³)',v:html`<${Num} v=${Tt.v} f=${f3}/>`,s:'sin contar vendidos'},{ic:'bill',t:'Vendidos',v:html`<${Num} v=${sold} f=${NI}/>`,s:'ya salieron del inventario'}]}/><div className="card rounded-2xl p-5 grid gap-3"><div className="flex flex-wrap items-center gap-3"><h3 className="h3 m-0 mr-auto">Inventario <span className="mut text-sm">· ${T.n} paquetes · ${T.u} und · ${f3(T.v)} m³${hasR?' · 605: '+f3(T.v6):''}${fe!=='disp'?' · sin contar vendidos':''}</span></h3></div>${filt}${note}
   ${lst.length===0?html`<p className="mut">No hay paquetes registrados con estos filtros.</p>`:html`<div className="ats"><table className="at"><thead><tr><th>Código</th><th>Fecha</th><th>Hora</th><th style=${{textAlign:'right'}}>Und</th><th style=${{textAlign:'right'}}>${hasR?'Vol. Smalia / m³':'Volumen m³'}</th>${hasR?html`<th style=${{textAlign:'right'}}>Vol. 605</th>`:null}<th></th></tr></thead><tbody>${lst.map(p=>html`<${React.Fragment} key=${p.id}><tr className="prow" onClick=${()=>setOpen(o=>o===p.id?null:p.id)} style=${{cursor:'pointer',opacity:p.estado==='vendido'?.6:1}}><td>${codOf(p)} <span className=${'mtag '+(p.estado==='vendido'?'vend':'disp')}>${p.estado==='vendido'?'Vendido':'Disponible'}</span></td><td>${fdd(p.fecha)}</td><td>${t12(p.hora)}</td><td style=${{textAlign:'right'}}>${p.und}</td><td style=${{textAlign:'right'}}>${f3(p.vol)}</td>${hasR?html`<td style=${{textAlign:'right'}}>${p.tipo==='rola'?f3(p.vol605):''}</td>`:null}<td style=${{textAlign:'right'}}><button type="button" className="pdel" disabled=${!cw||p.estado==='vendido'} title="Editar" aria-label=${'Editar '+codOf(p)} onClick=${e=>{e.stopPropagation();setEd(ed===p.id?null:p.id);setOpen(p.id)}}><${Ic} n="penpage" s=${17}/></button></td></tr>
-   ${open===p.id&&html`<tr><td colSpan=${hasR?7:6} className="pdet">${ed===p.id?html`<${PaqForm} init=${p} lock=${true} can=${cw} onSave=${d=>update(p,d)}/>`:html`<div className="pmed">${p.estado==='vendido'?html`<span className="mtag vend">${p.factura==='detallada'?'Vendido · venta detallada':'Vendido · factura N° '+p.factura}${p.vendidoEn?' · '+fdd(p.vendidoEn):''}</span>`:null}${p.lineas.map((x,i)=>p.tipo==='rola'?html`<span key=${i}>${x.cod?'Rola '+x.cod+' · ':''}L ${fm(x.l)} · A ${fm(x.a1)}/${fm(x.a2)} (${n1(x.pa)}) · B ${fm(x.b1)}/${fm(x.b2)} (${n1(x.pb)}) → Smalia <b>${f3(x.vs)}</b> · 605 <b>${f3(x.v605)}</b></span>`:html`<span key=${i}>${fm(x.l)} x ${fm(x.a)} x ${fm(x.h)} = <b>${f3(x.v)}</b></span>`)}</div>`}</td></tr>`}<//>`)}</tbody></table></div>`}</div>`;
+   ${open===p.id&&html`<tr><td colSpan=${hasR?7:6} className="pdet">${ed===p.id?html`<${PaqForm} init=${p} lock=${true} can=${cw} onSave=${d=>update(p,d)}/>`:html`<div className="pmed">${p.estado==='vendido'?html`<span className="mtag vend">${p.factura==='detallada'?'Vendido · venta detallada':'Vendido · factura N° '+p.factura}${p.vendidoEn?' · '+fdd(p.vendidoEn):''}</span>`:null}${p.lineas.map((x,i)=>p.tipo==='rola'?html`<span key=${i}>${x.cod?'Rola '+x.cod+' · ':''}L ${fm(x.l)} · A ${fm(x.a1)}/${fm(x.a2)} (${n1(x.pa)}) · B ${fm(x.b1)}/${fm(x.b2)} (${n1(x.pb)}) → Smalia <b>${f3(x.vs)}</b> · 605 <b>${f3(x.v605)}</b></span>`:html`<span key=${i}>${fm(x.l)} x ${fm(x.a)} x ${fm(x.h)} = <b>${f3(x.v)}</b></span>`)}</div>`}</td></tr>`}<//>`)}</tbody></table></div>`}</div></div>`;
  const ch=lstR.filter(p=>sel[p.id]),TS=totP(ch),cols1=[{h:'Cód.',w:34},{h:'Medidas (L x A x H)',w:34},{h:'Und',w:12,al:'r'},{h:'Volumen m3',w:20,al:'r'}],x6=ch.some(p=>p.tipo==='rola');
  const pl=()=>{const rows=[];ch.slice().sort((a,b)=>codOf(a).localeCompare(codOf(b),'es',{numeric:true})).forEach(p=>{rows.push(...lineRows(p,false,x6));rows.push({k:'t',c:['','Subtotal '+codOf(p),String(p.und),f3(p.vol),...(x6?[p.tipo==='rola'?f3(p.vol605):'']:[])]})});rows.push({k:'T',c:['','TOTAL',String(TS.u),f3(TS.v),...(x6?[f3(TS.v6)]:[])]});return rows};
  const dt=()=>{const g={},rows=[],x6=all.some(p=>p.tipo==='rola');all.forEach(p=>(g[p.prod]=g[p.prod]||[]).push(p));
@@ -1415,7 +1512,7 @@ function CfgFull({st,a,fs,onBack}){const r=fs.rect||{t:90,r:40,b:40,l:40};
    <section className="cfcol">${a.k==='ok'&&a.admin?html`<h3>Control de permisos</h3><${PermAdmin} a=${a}/>`:html`<h3>Mi acceso</h3><p className="pnote">${a.k==='local'?'Esta vista no tiene control de acceso.':'Tu cargo: '+cgL(a)+'. Tu administrador define a qué apartados y acciones tienes acceso.'}</p>`}</section></div></div>`,document.body)}
 
 
-function KpiRow({items}){return html`<div className="rg">${items.map((x,i)=>html`<div className="card rst" key=${i}><div className="kh"><span className="kic"><${Ic} n=${x.ic} s=${16}/></span><h2 className="kt">${x.t}</h2></div><div className="rv">${x.v}</div><div className="mut text-sm rsb">${x.s}</div></div>`)}</div>`}
+function KpiRow({items}){return html`<div className="rg">${items.map((x,i)=>html`<div className=${'card rst'+(i===0?' hero':'')} key=${i} style=${{'--i':i}}><div className="kh"><span className="kic"><${Ic} n=${x.ic} s=${16}/></span><h2 className="kt">${x.t}</h2></div><div className="rv">${x.v}</div><div className="mut text-sm rsb">${x.s}</div></div>`)}</div>`}
 function Medir({D,onAdd,onSell}){
  const E={l:'',a:'',h:''};
  const [bl,setBl]=useState([{id:1,p:'',ls:[E]}]),[pk,setPk]=useState([]),[paq,setPaq]=useState([]),[pick,setPick]=useState(''),[er,setEr]=useState(''),[cv,setCv]=useState(false),[ok2,setOk2]=useState(''),nid=useRef(2);
@@ -1500,6 +1597,77 @@ function Side({tabs,tab,setTab,appM,chMode,modeOK,sv,setSubV,q,setQ,D,acc,onGear
     </div>
     <span className="sbrl">${lab}</span>
    </div>
+  </div></div>`}
+const AVC=['#4F7CFF,#7C5CFF','#F59E55,#E0703A','#35C97B,#1E9E5C','#E8618C,#C13F6A','#5AA9F0,#3F6FD8'];
+const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h};
+const Av=({n,s})=>{const g=AVC[hsh(String(n))%AVC.length].split(','),z=s||40;return html`<span className="cav" style=${{width:z,height:z,background:'linear-gradient(150deg,'+g[0]+','+g[1]+')',fontSize:Math.round(z*.36)+'px'}}>${ini(n)}</span>`};
+function LineIQ({ms,a,b,la,lb}){
+ const W=620,H=236,P={l:46,r:16,t:18,b:30},[hv,setHv]=useState(null);
+ const mx=Math.max(...a,...b,1),pw=Math.pow(10,Math.floor(Math.log10(mx))),top=Math.ceil(mx/pw*2)/2*pw||1,n=ms.length;
+ const X=i=>P.l+(n<2?(W-P.l-P.r)/2:i*(W-P.l-P.r)/(n-1)),Y=v=>P.t+(H-P.t-P.b)*(1-v/top);
+ const pth=s=>s.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' '),area=s=>pth(s)+' L'+X(n-1).toFixed(1)+' '+(H-P.b)+' L'+X(0).toFixed(1)+' '+(H-P.b)+' Z';
+ const lab=i=>ml(ms[i]);
+ return html`<div className="liq" onPointerLeave=${()=>setHv(null)}><svg viewBox=${'0 0 '+W+' '+H} role="img" aria-label=${'Evolución mensual: '+la+' y '+lb}>
+  <defs><linearGradient id="lqa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F59E55" stopOpacity=".42"/><stop offset="1" stopColor="#F59E55" stopOpacity="0"/></linearGradient><linearGradient id="lqb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7BB6FF" stopOpacity=".28"/><stop offset="1" stopColor="#7BB6FF" stopOpacity="0"/></linearGradient></defs>
+  ${[0,.5,1].map(f=>html`<g key=${f}><line x1=${P.l} x2=${W-P.r} y1=${Y(top*f)} y2=${Y(top*f)} className="lqg"/><text x=${P.l-8} y=${Y(top*f)+4} textAnchor="end" className="lqt">${sh(top*f)}</text></g>`)}
+  <path d=${area(b)} fill="url(#lqb)" className="lqf"/><path d=${area(a)} fill="url(#lqa)" className="lqf"/>
+  <path d=${pth(b)} pathLength="1" className="lql lb"/><path d=${pth(a)} pathLength="1" className="lql la"/>
+  ${hv!=null?html`<line x1=${X(hv)} x2=${X(hv)} y1=${P.t} y2=${H-P.b} className="lqv"/><circle cx=${X(hv)} cy=${Y(a[hv])} r="5" className="lqd la"/><circle cx=${X(hv)} cy=${Y(b[hv])} r="5" className="lqd lb"/>`:null}
+  ${[0,Math.floor((n-1)/2),n-1].filter((v,i,r)=>n>0&&r.indexOf(v)===i).map(i=>html`<text key=${i} x=${X(i)} y=${H-8} textAnchor=${i===0&&n>1?'start':i===n-1&&n>1?'end':'middle'} className="lqt">${lab(i)}</text>`)}
+  ${ms.map((_,i)=>html`<rect key=${i} x=${X(i)-(W-P.l-P.r)/Math.max(n-1,1)/2} y=${P.t} width=${(W-P.l-P.r)/Math.max(n-1,1)} height=${H-P.t-P.b} fill="transparent" onPointerEnter=${()=>setHv(i)} onPointerMove=${()=>setHv(i)}/>`)}</svg>
+  ${hv!=null?html`<div className="lqp" style=${{left:Math.min(80,Math.max(20,X(hv)/W*100))+'%'}}><b>${lab(hv)}</b><span><i className="la"/>${la}: ${$(a[hv])}</span><span><i className="lb"/>${lb}: ${$(b[hv])}</span></div>`:null}
+  <div className="lql2"><span><i className="la"/>${la}</span><span><i className="lb"/>${lb}</span></div></div>`}
+function GaugeIQ({v}){const p=Math.max(0,Math.min(100,v));return html`<div className="gq"><svg viewBox="0 0 200 112" aria-hidden="true"><path d="M20 100A80 80 0 0 1 180 100" pathLength="1" className="gt"/><path d="M20 100A80 80 0 0 1 180 100" pathLength="1" className="gf" style=${{'--p':p/100}}/></svg><div className="gv"><b><${Num} v=${p} f=${x=>Math.round(x)+'%'}/></b></div></div>`}
+function CliIQ({D,from,to,ql,sel,setC,pfs,onPf,onUse,cw}){
+ const [lc,setLc]=useState(null),[pill,setPill]=useState('all'),[tq,setTq]=useState(''),[lim,setLim]=useState(12),[dt,setDt]=useState(false);
+ const base=useMemo(()=>D.tx.filter(t=>t[0]>=from&&t[0]<=to&&(!ql||D.cl[t[2]].toLowerCase().includes(ql)||t[5].some(p=>D.pr[p[0]].toLowerCase().includes(ql)))),[D,from,to,ql]);
+ const st=useMemo(()=>{const m=new Map();base.forEach(t=>{const o=m.get(t[2])||{k:t[2],n:0,v:0,last:'',mo:new Map(),pr:new Map()};o.n++;o.v+=t[4];if(t[0]>o.last)o.last=t[0];const mk=t[0].slice(0,7);o.mo.set(mk,(o.mo.get(mk)||0)+t[4]);t[5].forEach(p=>o.pr.set(p[0],(o.pr.get(p[0])||0)+p[1]));m.set(t[2],o)});return[...m.values()].sort((a,b)=>b.v-a.v)},[base]);
+ const tot=st.reduce((a,x)=>a+x.v,0),nC=st.length||1,rec=st.filter(x=>x.n>=2).length/nC*100,ticket=base.length?tot/base.length:0;
+ const ms=useMemo(()=>{if(!base.length)return[];const ks=base.map(t=>t[0].slice(0,7)).sort(),out=[];let k=ks[0],g=0;while(k<=ks[ks.length-1]&&g<120){out.push(k);k=shift(k,1);g++}return out},[base]);
+ const mt=useMemo(()=>{const m=new Map();base.forEach(t=>{const k=t[0].slice(0,7);m.set(k,(m.get(k)||0)+t[4])});return ms.map(k=>(m.get(k)||0)/nC)},[base,ms,nC]);
+ const curK=sel.c!=null?sel.c:lc!=null?lc:(st[0]?st[0].k:null),cs=st.find(x=>x.k===curK)||st[0];
+ const mc=cs?ms.map(k=>cs.mo.get(k)||0):[];
+ const cut=(()=>{const d=new Date(to+'T00:00:00');d.setDate(d.getDate()-60);return d.toISOString().slice(0,10)})();
+ const seg=x=>x.last<cut?'Inactivo':x.n>=3?'Frecuente':x.n===2?'Regular':'Nuevo';
+ const rows=st.filter(x=>(pill==='all'||(pill==='fre'&&x.n>=3)||(pill==='nue'&&x.n===1)||(pill==='ina'&&x.last<cut))&&(!tq||D.cl[x.k].toLowerCase().includes(tq.toLowerCase())));
+ const cnt={all:st.length,fre:st.filter(x=>x.n>=3).length,nue:st.filter(x=>x.n===1).length,ina:st.filter(x=>x.last<cut).length};
+ const lastTwo=mc.length>=2?[mc[mc.length-2],mc[mc.length-1]]:null,gr=lastTwo&&lastTwo[0]>0?(lastTwo[1]-lastTwo[0])/lastTwo[0]*100:null;
+ const tops=st.slice(0,3),tv=Math.max(...tops.map(x=>x.v),1),TC=['#F59E55','#5AA9F0','#5BD493'];
+ const name=cs?D.cl[cs.k]:'',pf=cs?getPf(D,pfs,name):null,prods=cs?[...cs.pr].sort((a,b)=>b[1]-a[1]).slice(0,3):[];
+ const use=()=>{if(!cs||!onUse)return;onUse({name,rif:pf.rif,tel:pf.tel,dom:(pf.doms&&pf.doms[0])||'',nom:'',ci:'',placa:''})};
+ if(!st.length)return html`<div className="card rounded-2xl p-8 text-center mut">No hay compras en este período o con esta búsqueda.</div>`;
+ const spk=mc.length>1?mc:[0,0],smx=Math.max(...spk,1),sp=spk.map((v,i)=>(i?'L':'M')+(i*100/(spk.length-1)).toFixed(1)+' '+(34-v/smx*30).toFixed(1)).join(' ');
+ return html`<div className="ciq">
+  <div className="cq-h"><div><h2 className="cq-t">Inteligencia de clientes <span aria-hidden="true">👥</span></h2><p className="mut m-0 text-sm">Valor, recurrencia y salud de tu cartera · ${NI(st.length)} clientes en el período</p></div>
+   <div className="cq-b np"><button type="button" className="btn" onClick=${()=>setC(sel.c!=null?null:(cs?cs.k:null))} disabled=${!cs}>${sel.c!=null?'Quitar filtro del cliente':'Filtrar todo por este cliente'}</button></div></div>
+  <div className="cq-l">
+   <div key=${curK} className="card cq hero cq-feat" style=${{'--i':0}}>
+    <div className="cq-tags"><span className="cq-tag">${curK===(st[0]&&st[0].k)&&sel.c==null&&lc==null?'Cliente principal':'Cliente seleccionado'}</span><span className=${'cq-tag'+(seg(cs)==='Inactivo'?' off':' on')}>${seg(cs)}</span></div>
+    <div className="cq-id"><${Av} n=${name} s=${54}/><div><div className="cq-nm">${tc(name)}</div><div className="cq-sub">${cs.n} compras · ${$(cs.v)}</div></div></div>
+    <div className="cq-spk"><div className="cq-spkh"><span>Compras por mes</span><b className=${gr==null?'':gr>=0?'up':'dn'}>${gr==null?'—':(gr>=0?'+':'')+gr.toFixed(0)+'% vs mes anterior'}</b></div><svg viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d=${sp} pathLength="1" className="spl"/></svg></div>
+    <div className="cq-chips">${prods.length?prods.map(([p])=>html`<span key=${p} className="cq-chip">${D.pr[p]}</span>`):html`<span className="cq-chip">Sin productos</span>`}</div>
+    <div className="cq-act np"><button type="button" className="wbtn" onClick=${use} disabled=${!cw||!onUse}>Usar en factura</button><button type="button" className="gbtn" onClick=${()=>setDt(v=>!v)} aria-expanded=${dt}>${dt?'Ocultar datos':'Datos de factura'}</button></div>
+    ${dt?html`<div className="cq-dt"><${Cli} only=${true} D=${D} pfs=${pfs} onPf=${onPf} cur=${name} setCur=${()=>{}} onUse=${onUse||(()=>{})}/></div>`:null}
+   </div>
+   <div className="cq-two"><div className="card cq" style=${{'--i':1}}><div className="kt">Ticket promedio</div><div className="cq-n"><${Num} v=${ticket} f=${$}/></div><small className="mut">por transacción</small></div>
+    <div className="card cq" style=${{'--i':2}}><div className="kt">Clientes recurrentes</div><div className="cq-n"><${Num} v=${rec} f=${x=>x.toFixed(1)+'%'}/></div><small className="mut">con 2 o más compras</small></div></div>
+  </div>
+  <div className="cq-r">
+   <div className="card cq" style=${{'--i':1}}><div className="cq-ch"><div><h3 className="h3 m-0">Evolución de ventas</h3><p className="mut text-sm m-0">${tc(name)} frente al promedio por cliente</p></div></div><${LineIQ} ms=${ms} a=${mc} b=${mt} la=${tc(name).split(' ')[0]} lb="Promedio"/></div>
+   <div className="cq-gt">
+    <div className="card cq" style=${{'--i':2}}><h3 className="h3 m-0">Fidelidad de la cartera</h3><p className="mut text-sm m-0">Clientes que repiten compra</p><${GaugeIQ} v=${rec}/></div>
+    <div className="card cq" style=${{'--i':3}}><h3 className="h3 m-0">Mayores clientes</h3><p className="mut text-sm m-0">Por ingresos del período</p><div className="cq-top">${tops.map((x,i)=>html`<button key=${x.k} type="button" className="cq-tr" onClick=${()=>setLc(x.k)} aria-label=${'Ver '+tc(D.cl[x.k])}><span className="cq-trl"><b>${tc(D.cl[x.k])}</b><em>${$(x.v)}</em></span><span className="cq-bar"><i style=${{transform:'scaleX('+x.v/tv+')',background:TC[i],animationDelay:i*110+'ms'}}/></span></button>`)}</div></div>
+   </div>
+  </div>
+  <div className="card cq cq-tb" style=${{'--i':4}}>
+   <div className="cq-th"><div><h3 className="h3 m-0">Todos los clientes</h3><p className="mut text-sm m-0">${NI(rows.length)} de ${NI(st.length)}</p></div>
+    <div className="cq-pills np" role="group" aria-label="Segmento">${[['all','Todos'],['fre','Frecuentes'],['nue','Nuevos'],['ina','Inactivos']].map(([k,l])=>html`<button key=${k} type="button" aria-pressed=${pill===k} onClick=${()=>{setPill(k);setLim(12)}}>${l}<em>${cnt[k]}</em></button>`)}</div>
+    <label className="cq-sr np"><${Ic} n="search" s=${15}/><input type="search" value=${tq} onInput=${e=>{setTq(e.target.value);setLim(12)}} placeholder="Buscar cliente…" aria-label="Buscar cliente"/></label></div>
+   <div className="ats"><table className="at cq-t2"><thead><tr><th>Cliente</th><th>Segmento</th><th style=${{textAlign:'right'}}>Compras</th><th style=${{textAlign:'right'}}>Total</th><th>Participación</th><th>Última compra</th></tr></thead><tbody>
+   ${rows.slice(0,lim).map((x,i)=>html`<tr key=${x.k} className=${'cq-row'+(cs&&x.k===cs.k?' sel':'')} style=${{'--r':Math.min(i,12)}} onClick=${()=>setLc(x.k)} tabIndex="0" onKeyDown=${e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setLc(x.k)}}}>
+    <td><span className="cq-cl"><${Av} n=${D.cl[x.k]} s=${32}/><span>${tc(D.cl[x.k])}</span></span></td><td><span className=${'cq-sg '+seg(x).toLowerCase()}>${seg(x)}</span></td><td style=${{textAlign:'right'}}>${x.n}</td><td style=${{textAlign:'right'}}>${$(x.v)}</td>
+    <td><span className="cq-pr"><span className="cq-bar sm"><i style=${{transform:'scaleX('+Math.min(1,x.v/tot*4)+')'}}/></span><em>${pct(x.v/tot*100)}</em></span></td><td>${x.last.split('-').reverse().join('/')}</td></tr>`)}</tbody></table></div>
+   ${rows.length>lim?html`<div className="cq-more np"><button type="button" className="btn" onClick=${()=>setLim(l=>l+20)}>Ver más (${rows.length-lim})</button></div>`:null}
   </div></div>`}
 function Fac({rows,D,issued,onIssue,onSold,onSellDet,pfs,onPf,iv,canIssue,onV}){
  const [v,setV0]=useState(canIssue===false?'hist':'new'),setV=x=>{setV0(x);if(onV)onV(x)},[cur,setCur]=useState(''),[pre,setPre]=useState(null),[med,setMed]=useState(null);
@@ -1603,7 +1771,7 @@ function Bill({rows,D,issued}){
  <div className="mut text-sm">${rows.length} facturas · Monto neto total ${$(tot)} · mostrando ${rows.length?cur*ps+1:0}–${Math.min(rows.length,cur*ps+ps)}</div>${Pager}
  <div className="tbw"><table className="tbl"><thead><tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th>Productos</th><th className="r">Gastado por producto</th><th className="r">Monto neto total</th></tr></thead><tbody key=${cur+'-'+ps+'-'+asc}>${vis.map((t,i)=>html`<tr key=${i} style=${{animationDelay:Math.min(i*10,150)+'ms'}}><td className="nw">${t[1]||'—'}</td><td className="nw">${fd(t[0])}</td><td>${tc(D.cl[t[2]])}</td><td>${t[5].length?t[5].map(([p,,q])=>html`<span key=${p} className="pl">${D.pr[p]}${q&&D.un&&D.un[p]?' · '+qf(q)+' '+UL[D.un[p]]:''}</span>`):'—'}${(ivm.get(t[1])&&ivm.get(t[1]).med&&ivm.get(t[1]).med.length)?html`<details className="pmedd"><summary>Medidas</summary>${ivm.get(t[1]).med.map((it,j)=>html`<div key=${j} className="pmedi"><b>${it.p}${it.cod?' · '+it.cod:''}</b>: ${it.lineas.map(x=>fm(x.l)+'×'+fm(x.a)+'×'+fm(x.h)).join(' · ')} → ${it.und} und · ${f3(it.vol)} m³</div>`)}</details>`:null}</td><td className="r">${t[5].map(([p,a])=>html`<span key=${p} className="pl" style=${{maxWidth:'none'}}>${$(a)}</span>`)}</td><td className="r"><b>${$(t[4])}</b></td></tr>`)}</tbody></table></div>${Pager}</div>`}
 function App(){
- const acc=useAccess(),secOK=k=>acc.k==='local'||(acc.k==='ok'&&!!(acc.admin||(acc.perms.s||{})[k])),actOK=k=>acc.k==='local'||(acc.k==='ok'&&!!(acc.admin||(acc.perms.a||{})[k])),[fs,setFs]=useState(null),[mot,setMot]=useState(()=>{try{return localStorage.getItem('ventas.motion')==='reduced'?'reduced':'full'}catch(e){return'full'}}),[appM,setAppM]=useState(()=>{try{return (m=>m==='c'||m==='i'?m:'a')(localStorage.getItem('ventas.mode'))}catch(e){return'a'}}),[tab,setTab]=useState(()=>{try{return (m=>m==='c'?'cat':m==='i'?'ireg':'gen')(localStorage.getItem('ventas.mode'))}catch(e){return'gen'}}),[th,setTh]=useState(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),[q,setQ]=useState(''),[from,setFrom]=useState(D0.tx[0][0]),[to,setTo]=useState(D0.tx[D0.tx.length-1][0]),[sel,setSel]=useState({}),[mode,setMode]=useState('$'),[fcOn,setFc]=useState(true),[ld,setLd]=useState(true),[dl,setDl]=useState(null),[msg,setMsg]=useState(''),[data,setData]=useState(D0),[pres,setPres]=useState(false),[up,setUp]=useState(false),[cfg,setCfg]=useState(false),[pf,setPf]=useState(false),[sv,setSv]=useState({fac:'new',ireg:'rola',iinv:'disp'}),[gq,setGq]=useState(null),[rs,setRs]=useState({sc:'m',pk:null,un:'all',ex:false,cl:0}),[fgo,setFgo]=useState(null),[drag,setDrag]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState(null),[pend,setPend]=useState(null),[wp,setWp]=useState({i:0,p:null}),[dir,setDir]=useState(1),[intro,setIntro]=useState(true),[topC,setTopC]=useState(null),[topP,setTopP]=useState(null),[unit,setUnit]=useState('all'),[files,setFiles]=useState([]),[dbOk,setDbOk]=useState(true),[act,setAct]=useState('base'),[issued,setIssued]=useState([]),[pfs,setPfs]=useState({}),pfsR=useRef({});
+ const acc=useAccess(),secOK=k=>acc.k==='local'||(acc.k==='ok'&&!!(acc.admin||(acc.perms.s||{})[k])),actOK=k=>acc.k==='local'||(acc.k==='ok'&&!!(acc.admin||(acc.perms.a||{})[k])),[fs,setFs]=useState(null),[mot,setMot]=useState(()=>{try{return localStorage.getItem('ventas.motion')==='reduced'?'reduced':'full'}catch(e){return'full'}}),[appM,setAppM]=useState(()=>{try{return (m=>m==='c'||m==='i'?m:'a')(localStorage.getItem('ventas.mode'))}catch(e){return'a'}}),[tab,setTab]=useState(()=>{try{return (m=>m==='c'?'cat':m==='i'?'ireg':'gen')(localStorage.getItem('ventas.mode'))}catch(e){return'gen'}}),[th,setTh]=useState('dark'),[q,setQ]=useState(''),[from,setFrom]=useState(D0.tx[0][0]),[to,setTo]=useState(D0.tx[D0.tx.length-1][0]),[sel,setSel]=useState({}),[mode,setMode]=useState('$'),[fcOn,setFc]=useState(true),[ld,setLd]=useState(true),[dl,setDl]=useState(null),[msg,setMsg]=useState(''),[data,setData]=useState(D0),[pres,setPres]=useState(false),[up,setUp]=useState(false),[cfg,setCfg]=useState(false),[pf,setPf]=useState(false),[sv,setSv]=useState({fac:'new',ireg:'rola',iinv:'disp'}),[gq,setGq]=useState(null),[rs,setRs]=useState({sc:'m',pk:null,un:'all',ex:false,cl:0}),[fgo,setFgo]=useState(null),[drag,setDrag]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState(null),[pend,setPend]=useState(null),[wp,setWp]=useState({i:0,p:null}),[dir,setDir]=useState(1),[intro,setIntro]=useState(true),[topC,setTopC]=useState(null),[topP,setTopP]=useState(null),[unit,setUnit]=useState('all'),[files,setFiles]=useState([]),[dbOk,setDbOk]=useState(true),[act,setAct]=useState('base'),[issued,setIssued]=useState([]),[pfs,setPfs]=useState({}),pfsR=useRef({});
  const D=useMemo(()=>mergeInv(data,issued),[data,issued]),MIN=D.tx[0][0],MAX=D.tx[D.tx.length-1][0],fr=useRef();
  useEffect(()=>{document.documentElement.dataset.theme=th},[th]);
  useEffect(()=>{AUTH.appReady=acc.k!=='loading'&&!ld},[acc.k,ld]);
@@ -1693,7 +1861,7 @@ function App(){
   ${fs&&html`<${CfgFull} st=${cst} a=${acc} fs=${fs} onBack=${backFs}/>`}
  <${UpModal} open=${up} drag=${drag} busy=${busy} note=${note} pend=${pend} custom=${data!==D0} onClose=${()=>setUp(false)} onPick=${f=>onFile(f)} onForce=${()=>onFile(pend,true)} onReset=${reset}/>
  <main className=${'max-w-6xl mx-auto px-4 sm:px-6 py-6 grid gap-6'+(intro?' intro':'')}>
- ${appM==='i'?html`<${Almacen} tab=${tab} can=${{w:actOK('inventario'),d:actOK('descargas'),a:!!acc.admin}} rmIn=${sv.ireg} feIn=${sv.iinv} onRm=${k=>setSv(o=>({...o,ireg:k}))} onFe=${k=>setSv(o=>({...o,iinv:k}))} gq=${gq}/>`:appM==='c'?html`<${Acc} tab=${tab} can=${{w:actOK('asientos'),d:actOK('descargas')}}/>`:html`<${React.Fragment}><div className="greet"><h2>${(h=>h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')(new Date().getHours())}</h2><p>Aserradero Cojedes · ${ml(MIN.slice(0,7))} – ${ml(MAX.slice(0,7))} · Códigos 0 y 2</p></div>
+ ${appM==='i'?html`<${Almacen} tab=${tab} can=${{w:actOK('inventario'),d:actOK('descargas'),a:!!acc.admin}} rmIn=${sv.ireg} feIn=${sv.iinv} onRm=${k=>setSv(o=>({...o,ireg:k}))} onFe=${k=>setSv(o=>({...o,iinv:k}))} gq=${gq}/>`:appM==='c'?html`<${Acc} tab=${tab} can=${{w:actOK('asientos'),d:actOK('descargas')}}/>`:html`<${React.Fragment}><div className="greet"><h2>${(h=>h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')(new Date().getHours())}${(acc.me&&acc.me.name)?', '+String(acc.me.name).split(' ')[0]:''} <span className="wv" aria-hidden="true">👋</span></h2><p>Aserradero Cojedes · ${ml(MIN.slice(0,7))} – ${ml(MAX.slice(0,7))} · Códigos 0 y 2</p></div>
  ${tab==='gen'?null:html`<section className="card rounded-2xl p-3 np flex flex-wrap items-end gap-3" aria-label="Filtros">
   
   <div className="w-full"><${TimeBar} D=${D} from=${from} to=${to} MIN=${MIN} MAX=${MAX} setRange=${r=>{setFrom(r[0]);setTo(r[1])}}/></div>
@@ -1706,8 +1874,7 @@ function App(){
  :tab==='gen'?html`<${Res} D=${D} ql=${ql} rs=${rs} setRs=${setRs} go=${(t,v)=>{if(v)setFgo({v,k:Date.now()});setTab(t)}}/>`
  :tab==='db'?html`<${Db} files=${files} dbOk=${dbOk} act=${act} onUse=${useDs} onDel=${del} onUp=${actOK('cargar')?()=>setUp(true):null}/>`
  :tab==='fac'?html`<${Fac} canIssue=${actOK('facturar')} iv=${fgo&&{...fgo,done:()=>setFgo(null)}} rows=${A.all} D=${D} issued=${issued} onIssue=${issue} onSold=${sell} onSellDet=${sellDet} onV=${v=>setSv(o=>o.fac===v?o:{...o,fac:v})} pfs=${pfs} onPf=${onPf}/>`
- :tab==='cli'?html`<div className="grid gap-6"><${KpiRow} items=${kc}/><div className="grid gap-6 lg:grid-cols-5"><div className="card rounded-2xl p-4 lg:col-span-3"><div className="flex items-center gap-3 mb-2"><h3 className="h3 mr-auto">${topC&&topC<A.cl.length?'Top '+topC+' clientes':'Clientes'}</h3>${Mode}</div><${UnitSel} v=${unit} set=${setUnit} un=${D.un}/><${TopSel} v=${topC} set=${setTopC} max=${A.cl.length} noun="clientes"/><div className="mut text-sm mb-2">${A.cl.length} clientes · clic en uno para filtrar todo el dashboard</div><${Rank} list=${A.cl} names=${D.cl} sel=${sel.c} onPick=${v=>set('c',v)} mode=${mode} top=${topC} cs=${true} lab="Cliente" noun="clientes" un=${unit}/>${sel.c!=null&&D.cl[sel.c]?html`<${Cli} only=${true} D=${D} pfs=${pfs} onPf=${onPf} cur=${D.cl[sel.c]} setCur=${()=>{}} onUse=${o=>{if(actOK('facturar')===false)return;setTab('fac');setFgo({v:'new',k:Date.now(),pre:{...o,k:Date.now()}})}}/>`:html`<p className="mut text-sm cardcli">Elige un cliente de la lista para ver sus datos y usarlos en una factura.</p>`}</div>
-  <div key=${'d'+sel.c} className="card pin rounded-2xl p-4 lg:col-span-2"><h3 className="h3 mb-2">Detalle del cliente</h3>${sel.c==null?html`<p className="mut">Selecciona un cliente del ranking para ver su detalle y sus últimas compras.</p>`:html`<div><div className="big" style=${{fontSize:'1.2rem'}}>${tc(D.cl[sel.c])}</div><div className="grid grid-cols-2 gap-3 my-3"><div><div className="kt">Ingresos</div><b>${$(A.total)}</b></div><div><div className="kt">Transacciones</div><b>${n}</b></div><div><div className="kt">Ticket promedio</div><b>${$(A.total/n)}</b></div><div><div className="kt">Última compra</div><b>${cd[0][0].split('-').reverse().join('/')}</b></div></div><div className="kt">Últimas compras</div>${cd.slice(0,8).map(t=>html`<div key=${t[1]+t[0]} className="flex justify-between py-1 px-2 rounded-lg text-sm trh" style=${{borderBottom:'1px solid var(--line)'}}><span>${t[0].split('-').reverse().join('/')} · Fact. ${t[1]}</span><b>${$(eff(t,sel.p))}</b></div>`)}</div>`}</div></div></div>`
+ :tab==='cli'?html`<${CliIQ} D=${D} from=${from} to=${to} ql=${ql} sel=${sel} setC=${v=>set('c',v)} pfs=${pfs} onPf=${onPf} cw=${actOK('facturar')!==false} onUse=${o=>{if(actOK('facturar')===false)return;setTab('fac');setFgo({v:'new',k:Date.now(),pre:{...o,k:Date.now()}})}}/>`
  :html`<div className="grid gap-6"><${KpiRow} items=${kpr}/><div className="grid gap-6 lg:grid-cols-5"><div className="card rounded-2xl p-4 lg:col-span-3"><div className="flex items-center gap-3 mb-2"><h3 className="h3 mr-auto">${topP&&topP<A.pr.length?'Top '+topP+' productos':'Performance por producto'}</h3>${Mode}</div><${UnitSel} v=${unit} set=${setUnit} un=${D.un}/><${TopSel} v=${topP} set=${setTopP} max=${A.pr.length} noun="productos"/><div className="mut text-sm mb-2">${A.pr.length} productos con ventas · clic para filtrar</div><${Rank} list=${A.pr} names=${D.pr} sel=${sel.p} onPick=${v=>set('p',v)} mode=${mode} top=${topP} lab="Producto" noun="productos" un=${unit}/></div>
   <div className="card rounded-2xl p-4 lg:col-span-2"><h3 className="h3 mb-2">Ingresos mensuales del filtro actual</h3><${Chart} items=${mItems} sel=${sel.m} onPick=${k=>set('m',sel.m===k?null:k)} total=${mo.reduce((s,x)=>s+x.v,0)}/><p className="mut text-sm mt-2 mb-0">${sel.p==null?'Selecciona un producto para ver solo su evolución.':'Mostrando solo ventas de '+D.pr[sel.p]+'.'}</p></div></div></div>`}</div>
  <footer className="mut text-xs">Fuente: ${D.src}. Solo registros con Código 0 y 2. Ingresos = monto neto en $ (sin IVA); se excluyen facturas nulas. Cada fila del archivo cuenta como una transacción.</footer>
