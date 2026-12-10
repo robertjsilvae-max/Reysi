@@ -822,14 +822,14 @@ html[data-intro],html[data-intro] body{background:#120d09}
 }
 
 /* --- Barra superior (solo PC) --- */
-.tb{display:none}
+.topb{display:none}
 .tbm{display:none}
-.tb,.tbm,.tbs input{font-family:Figtree,system-ui,sans-serif}
-html[data-intro] .tb,html[data-intro] .tbm{opacity:0}
-.appin .tb,.appin .tbm{animation:aApp 500ms 320ms ease-out backwards}
+.topb,.tbm,.tbs input{font-family:Figtree,system-ui,sans-serif}
+html[data-intro] .topb,html[data-intro] .tbm{opacity:0}
+.appin .topb,.appin .tbm{animation:aApp 500ms 320ms ease-out backwards}
 @media(min-width:900px){
- .tb{display:block;position:fixed;z-index:2;left:0;right:0;top:14px;height:46px;pointer-events:none}
- .tb>*{pointer-events:auto}
+ .topb{display:block;position:fixed;z-index:2;left:0;right:0;top:14px;height:46px;pointer-events:none}
+ .topb>*{pointer-events:auto}
  .tbsw{--w:clamp(260px,calc(100vw - 800px),560px);position:absolute;top:0;width:var(--w);left:calc(50% - var(--w) / 2)}
  .tbr{position:absolute;right:24px;top:0;display:flex;align-items:center;gap:10px}
 }
@@ -954,89 +954,106 @@ html[data-intro] .tb,html[data-intro] .tbm{opacity:0}
 .dbw .xdi{width:20px;height:20px;min-width:20px;max-width:none;flex:none}
 .dbw .dbr{max-width:none}
 
-/* ===== v38: Resumen de inventario (estilo glassy dashboard) y avisos de volúmenes ===== */
+
+/* ===== v39: Resumen de inventario rediseñado (clases con prefijo iv para no chocar con Ventas) ===== */
 .rvw{display:grid;gap:1px;margin-top:3px;font-size:.72rem;line-height:1.25;color:rgba(246,222,178,.9)}
-.ires{--rse:cubic-bezier(.22,1,.36,1)}
-.rsg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.rsg>.c3{grid-column:span 3}.rsg>.c4{grid-column:span 4}.rsg>.c5{grid-column:span 5}.rsg>.c6{grid-column:span 6}.rsg>.c7{grid-column:span 7}.rsg>.c8{grid-column:span 8}.rsg>.c12{grid-column:span 12}
-@media(max-width:1179px){.rsg>.c3,.rsg>.c4{grid-column:span 6}.rsg>.c5,.rsg>.c6,.rsg>.c7,.rsg>.c8{grid-column:span 12}}
-@media(max-width:700px){.rsg>*{grid-column:span 12!important}}
-.ires .rsg>.card,.ires>.card{animation:cardin 560ms calc(var(--i,0) * 70ms) var(--rse) backwards}
-.rhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;position:relative}
-.rhd .gtx h2{font-size:clamp(1.5rem,2.2vw,2rem)}
-.rbig{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:flex-end;position:relative;z-index:1}
-.rbig>div{display:grid;gap:2px}
-.rbig b{font:800 clamp(1.7rem,3vw,2.7rem)/1 Figtree,system-ui,sans-serif;color:#F6F0E6;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 22px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
-.rbig small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,240,230,.8);text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.rflt{display:grid;gap:12px}
-.rfr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.rfl{flex:none;min-width:74px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,240,230,.65)}
-.rchip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#F3EBDD;font:600 .84rem Figtree,system-ui,sans-serif;transition:background .2s,transform .15s,color .2s,border-color .2s}
-.rchip small{font-weight:500;opacity:.65;font-size:.72rem}
-.rchip:hover{background:rgba(255,255,255,.12)}
-.rchip:active{transform:scale(.96)}
-.rchip:focus-visible{outline:2px solid #CDB891;outline-offset:2px}
-.rchip[aria-pressed=true]{background:linear-gradient(180deg,#F1D8A3,#E2B96F);border-color:rgba(255,236,196,.8);color:#2A1B10;box-shadow:0 8px 20px -10px rgba(233,165,92,.8)}
-.rchip.d{min-width:46px;justify-content:center;padding:0 10px}
-.rdt{display:inline-flex;gap:8px;align-items:center}
-.rdt input{min-height:34px;border-radius:12px;padding:0 10px}
-.rsum{font-size:.82rem;color:rgba(246,240,230,.72)}
-.sgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-@media(max-width:900px){.sgs{grid-template-columns:1fr}}
-.sgb{display:grid;gap:8px}
-.sgt{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(246,240,230,.75)}
-.sgr{display:flex;gap:6px;height:38px}
-.sgp{flex:1 1 0;min-width:30px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:800 .78rem Figtree,system-ui,sans-serif;overflow:hidden;transition:flex-grow .9s var(--rse)}
-.sgp.k0{background:rgba(18,12,8,.88);color:#F6F0E6;border:1px solid rgba(255,255,255,.14)}
-.sgp.k1{background:linear-gradient(180deg,#F1D8A3,#E2A95A);color:#2A1B10}
-.sgp.k2{background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 4px,rgba(255,255,255,.08) 4px 8px);color:#F6F0E6;border:1px solid rgba(255,255,255,.16)}
-.sgl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:rgba(246,240,230,.78)}
-.sgl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.rkpi{display:grid;gap:6px;position:relative;min-height:128px}
-.rkpi .kt{margin:0}
-.rkpi b.n{font:800 clamp(1.7rem,2.4vw,2.3rem)/1.05 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#F6F0E6}
-.rkpi small{color:rgba(246,240,230,.72);font-size:.8rem}
-.rkpi .ar{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#F3EBDD}
-.card.hero.rkpi b.n{color:#fff}
-.rbars{display:flex;align-items:stretch;gap:6px;height:210px;padding-top:6px}
-.rbc{position:relative;flex:1 1 0;min-width:0;display:grid;grid-template-rows:1fr auto;gap:6px;cursor:default}
-.rbc .bt{position:relative;display:flex;align-items:flex-end;border-bottom:1px solid rgba(255,255,255,.14)}
-.rbc i{display:block;width:100%;max-width:34px;margin:0 auto;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,rgba(246,240,230,.55),rgba(246,240,230,.22));transform-origin:bottom;transition:height .8s var(--rse),background .2s}
-.rbc i.mx{background:linear-gradient(180deg,#F1D8A3,#E2A95A)}
-.rbc:hover i{background:linear-gradient(180deg,#F1D8A3,#E2A95A)}
-.rbc b{font-size:.68rem;font-weight:600;text-align:center;color:rgba(246,240,230,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rbc .rv{position:absolute;left:50%;bottom:calc(var(--h,0%) + 6px);transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:rgba(18,12,8,.9);color:#fff;font:700 .72rem Figtree,system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
-.rbc:hover .rv,.rbc:focus-within .rv{opacity:1}
-.rdw{position:relative;display:grid;place-items:center;width:min(210px,100%);margin:0 auto}
-.rdn{width:100%;height:auto;display:block}
-.rdc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.rdc b{font:800 1.5rem/1 Figtree,system-ui,sans-serif;color:#F6F0E6}
-.rdc small{font-size:.7rem;color:rgba(246,240,230,.7)}
-.rlg{display:grid;gap:7px;font-size:.84rem}
-.rlg div{display:flex;align-items:center;gap:8px;min-width:0}
-.rlg i{flex:none;width:9px;height:9px;border-radius:50%}
-.rlg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rlg em{margin-left:auto;font-style:normal;font-weight:700}
-.rpl{display:grid;gap:10px}
-.rpr{display:grid;gap:5px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.rpr .t{display:flex;align-items:baseline;gap:10px}
-.rpr .t b{font-size:.95rem}
-.rpr .t em{margin-left:auto;font-style:normal;font-weight:800;color:#E8C98C;white-space:nowrap}
-.rpr .m{font-size:.78rem;color:rgba(246,240,230,.72)}
-.rpr .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-.rpr .bar u{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#E2A95A,#F1D8A3);transition:width .9s var(--rse);text-decoration:none}
-.rrm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.rrm b{font-size:.95rem}
-.rrm .a{grid-column:1;font-size:.78rem;color:rgba(246,240,230,.72)}
-.rrm .b{grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-size:.8rem;line-height:1.35}
-.rrm .b strong{color:#E8C98C}
-.rmt{display:inline-flex;gap:6px;margin-left:6px}
+.ires{display:grid;gap:22px}
+.ires .rchart{grid-column:auto;min-height:340px}
+.ires .card{animation:cardin 560ms calc(var(--i,0) * 70ms) cubic-bezier(.22,1,.36,1) backwards}
+.ivhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;position:relative}
+.ivhd .gtx h2{font-size:clamp(1.5rem,2.2vw,2rem)}
+.ivhr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 34px;position:relative;z-index:2}
+.ivbig{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:flex-end}
+.ivbig>div{display:grid;gap:2px}
+.ivbig b{font:800 clamp(1.7rem,3vw,2.7rem)/1 Figtree,system-ui,sans-serif;color:#F6F0E6;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 22px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.ivbig small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,240,230,.85);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.ivmw{position:relative}
+.ivcir{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#F3EBDD;background:linear-gradient(180deg,rgba(104,74,50,.62),rgba(40,28,20,.78));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px -18px rgba(0,0,0,.8);transition:transform .15s,border-color .2s}
+:root[data-glass="off"] .ivcir{-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+:root[data-glass="on"] .ivcir{background:linear-gradient(180deg,rgba(74,54,39,.5),rgba(24,17,12,.62))}
+.ivcir:hover{border-color:rgba(232,200,140,.55)}.ivcir:active{transform:scale(.94)}
+.ivcir:focus-visible{outline:2px solid #CDB891;outline-offset:3px}
+.ivdot{position:absolute;right:3px;top:3px;width:11px;height:11px;border-radius:50%;background:#F0852D;box-shadow:0 0 0 2px rgba(24,17,12,.75)}
+.ivmenu{position:absolute;z-index:60;top:calc(100% + 8px);right:0;min-width:210px;max-height:min(60vh,380px);overflow:auto;display:grid;gap:2px;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(104,74,50,.9),rgba(40,28,20,.94));box-shadow:0 24px 50px -20px rgba(0,0,0,.85)}
+:root[data-glass="off"] .ivmenu{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ivmi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;color:#F3EBDD;font-size:.88rem;font-weight:600}
+.ivmi small{margin-left:auto;font-weight:500;opacity:.65}
+.ivmi svg{margin-left:auto;color:#E8C98C}.ivmi small+svg{margin-left:6px}
+.ivmi:hover,.ivmi:focus-visible{background:rgba(255,255,255,.1)}
+.ivmi.on{background:rgba(233,165,92,.18)}
+.ivctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ivseg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.ivchip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;color:#F3EBDD;font:600 .8rem Figtree,system-ui,sans-serif;transition:background .2s,color .2s}
+.ivchip:hover{background:rgba(255,255,255,.12)}
+.ivchip:focus-visible{outline:2px solid #CDB891;outline-offset:2px}
+.ivchip[aria-pressed=true]{background:linear-gradient(180deg,#F1D8A3,#E2B96F);color:#2A1B10}
+.ivnav{display:inline-flex;align-items:center;gap:4px}
+.ivnav button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#F3EBDD;font-size:1.05rem;line-height:1}
+.ivnav button:hover{background:rgba(255,255,255,.2)}
+.ivnav button:disabled{opacity:.35;cursor:default}
+.ivnav button:focus-visible{outline:2px solid #CDB891;outline-offset:2px}
+.ivnav span{min-width:104px;text-align:center;font-weight:700;font-size:.88rem}
+.ivsel{font-size:.85rem;color:rgba(246,240,230,.8)}
+.ivsel b{color:#F1D8A3}
+.ivsh{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ivsh h3{margin:0;font:700 1.15rem Figtree,system-ui,sans-serif;color:#F6F0E6;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.ivsh small{color:rgba(246,240,230,.75);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.ivsi{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#E8C98C}
+.ivsl{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.ivgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ivg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.ivgrid,.ivg3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ivgrid,.ivg3{grid-template-columns:1fr}}
+.ivk{display:grid;gap:6px;min-height:118px;align-content:start}
+.ivk .kt{margin:0}
+.ivk b.n{font:800 clamp(1.6rem,2.3vw,2.2rem)/1.05 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#F6F0E6}
+.ivk b.n small{font-size:.7rem;font-weight:700;opacity:.8}
+.ivk>small{color:rgba(246,240,230,.74);font-size:.8rem}
+.ivk .ar{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#F3EBDD}
+.ivk{position:relative}
+.ivtwo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+@media(max-width:1100px){.ivtwo{grid-template-columns:1fr}}
+.ivrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.ivrm{display:grid;gap:10px;align-content:start}
+.ivrm .t{display:flex;align-items:flex-start;gap:10px}
+.ivrm .t b{font-size:1rem;line-height:1.2}
+.ivrm .t small{display:block;color:rgba(246,240,230,.72);font-size:.78rem;margin-top:2px}
+.ivrm .pc{margin-left:auto;font:800 1.6rem/1 Figtree,system-ui,sans-serif;color:#F1D8A3;font-variant-numeric:tabular-nums}
+.ivhb{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.ivhb u{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#E2A95A,#F6E1A8);transition:width .9s cubic-bezier(.22,1,.36,1);text-decoration:none}
+.ivhb.dk u{background:linear-gradient(90deg,#150E0A,#3A2A1E)}
+.ivrm .m{display:grid;gap:2px;font-size:.8rem;color:rgba(246,240,230,.8)}
+.ivrm .m strong{color:#F1D8A3}
+.ivrm .f{display:flex;align-items:center;gap:8px;margin-top:2px}
+.ivgo{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 16px;border-radius:999px;background:rgba(18,12,8,.9);color:#fff;border:1px solid rgba(255,255,255,.16);font:700 .82rem Figtree,system-ui,sans-serif;transition:transform .15s,background .2s}
+.ivgo:hover{background:#000}.ivgo:active{transform:scale(.97)}
+.ivgo:focus-visible{outline:2px solid #CDB891;outline-offset:2px}
+.ivls{display:grid;gap:10px}
+.ivlr{display:grid;gap:5px}
+.ivlr .t{display:flex;align-items:baseline;gap:10px}
+.ivlr .t b{font-size:.92rem}
+.ivlr .t em{margin-left:auto;font-style:normal;font-weight:800;color:#E8C98C;white-space:nowrap}
+.ivlr .m{font-size:.78rem;color:rgba(246,240,230,.72)}
+.ivdw{position:relative;display:grid;place-items:center;width:min(200px,100%);margin:0 auto}
+.ivdn{width:100%;height:auto;display:block}
+.ivdc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ivdc b{font:800 1.45rem/1 Figtree,system-ui,sans-serif;color:#F6F0E6}
+.ivdc small{font-size:.7rem;color:rgba(246,240,230,.7)}
+.ivlg{display:grid;gap:7px;font-size:.84rem}
+.ivlg div{display:flex;align-items:center;gap:8px;min-width:0}
+.ivlg i{flex:none;width:9px;height:9px;border-radius:50%}
+.ivlg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivlg em{margin-left:auto;font-style:normal;font-weight:700}
+.ivsg{display:flex;gap:6px;height:34px}
+.ivsp{flex:1 1 0;min-width:30px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:800 .78rem Figtree,system-ui,sans-serif;overflow:hidden;transition:flex-grow .9s cubic-bezier(.22,1,.36,1)}
+.ivsp.k0{background:rgba(18,12,8,.88);color:#F6F0E6;border:1px solid rgba(255,255,255,.14)}
+.ivsp.k1{background:linear-gradient(180deg,#F1D8A3,#E2A95A);color:#2A1B10}
+.ivsp.k2{background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 4px,rgba(255,255,255,.08) 4px 8px);color:#F6F0E6;border:1px solid rgba(255,255,255,.16)}
+.ivsl2{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:rgba(246,240,230,.78);margin-top:6px}
+.ivsl2 i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ivem{color:rgba(246,240,230,.75);margin:0;padding:12px 2px}
 [data-motion=reduced] .ires *{animation:none!important;transition-duration:.01ms!important}
 
-
-.rsg>.card.grid{align-content:start}
-
-.rbc b{overflow:visible;text-overflow:clip;margin:0 -14px}
 </style></head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -1057,7 +1074,7 @@ const ml=k=>MN[+k.slice(5,7)-1]+' '+k.slice(2,4),qk=d=>d.slice(0,4)+'-Q'+Math.ce
 const shift=(k,d)=>{const m=+k.slice(0,4)*12+(+k.slice(5,7)-1)+d;return Math.floor(m/12)+'-'+String(m%12+1).padStart(2,'0')};
 const tc=s=>s.toLowerCase().replace(/(^|[\s.(])([a-zñáéíóú])/g,(m,a,b)=>a+b.toUpperCase());
 const eff=(t,p)=>p==null?t[4]:((t[5].find(x=>x[0]===p)||[0,0])[1]);
-const IC={expand:'<rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M9 4v16"/><path d="M14.5 9.5L17 12l-2.5 2.5"/>',chl:'<path d="M14.5 6l-6 6 6 6"/>',layers:'<path d="M12 3.5l8.5 4.7L12 13 3.5 8.2 12 3.5z"/><path d="M3.5 12.2L12 17l8.5-4.8"/>',dots:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',shelf:'<path d="M4 3v18M20 3v18M4 21h16M4 12h16"/><rect x="7" y="6" width="4" height="6"/><rect x="13" y="8" width="4" height="4"/><rect x="7" y="15" width="6" height="6"/>',bill:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/>',penpage:'<path d="M12 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M17.5 3.5a1.8 1.8 0 0 1 2.5 2.5L13 13l-3.5 1 1-3.5z"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',cloudup:'<path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/>',check:'<path d="M20 6 9 17l-5-5"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',chd:'<path d="m6 9 6 6 6-6"/>',saw:'<polygon points="12.0 3.7 16.8 2.1 16.2 4.8 21.1 5.8 19.2 7.9 23.0 11.2 20.3 12.0 21.9 16.8 19.2 16.1 18.2 21.1 16.2 19.2 12.8 23.0 12.0 20.3 7.2 21.9 7.9 19.2 2.9 18.2 4.8 16.1 1.0 12.8 3.7 12.0 2.1 7.2 4.8 7.8 5.8 2.9 7.8 4.8 11.2 1.0"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.5"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',printer:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',dash:'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',pkg:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',up:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',dn:'<path d="m7 7 10 10"/><path d="M17 7v10H7"/>',img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',max:'<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>'};
+const IC={expand:'<rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M9 4v16"/><path d="M14.5 9.5L17 12l-2.5 2.5"/>',chl:'<path d="M14.5 6l-6 6 6 6"/>',layers:'<path d="M12 3.5l8.5 4.7L12 13 3.5 8.2 12 3.5z"/><path d="M3.5 12.2L12 17l8.5-4.8"/>',dots:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',shelf:'<path d="M4 3v18M20 3v18M4 21h16M4 12h16"/><rect x="7" y="6" width="4" height="6"/><rect x="13" y="8" width="4" height="4"/><rect x="7" y="15" width="6" height="6"/>',bill:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/>',penpage:'<path d="M12 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M17.5 3.5a1.8 1.8 0 0 1 2.5 2.5L13 13l-3.5 1 1-3.5z"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/>',cloudup:'<path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/>',check:'<path d="M20 6 9 17l-5-5"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',chd:'<path d="m6 9 6 6 6-6"/>',saw:'<polygon points="12.0 3.7 16.8 2.1 16.2 4.8 21.1 5.8 19.2 7.9 23.0 11.2 20.3 12.0 21.9 16.8 19.2 16.1 18.2 21.1 16.2 19.2 12.8 23.0 12.0 20.3 7.2 21.9 7.9 19.2 2.9 18.2 4.8 16.1 1.0 12.8 3.7 12.0 2.1 7.2 4.8 7.8 5.8 2.9 7.8 4.8 11.2 1.0"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.5"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',printer:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',dash:'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',pkg:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',up:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',dn:'<path d="m7 7 10 10"/><path d="M17 7v10H7"/>',img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',max:'<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>'};
 const Defs=html`<svg width="0" height="0" style=${{position:'absolute'}} aria-hidden="true" focusable="false"><defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style=${{stopColor:'var(--w1)'}}/><stop offset="1" style=${{stopColor:'var(--w2)'}}/></linearGradient></defs></svg>`;
 Object.assign(IC,{book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',swap:'<path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/>',gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',dollar:'<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',up:'<path d="M3 17l5-6 4 3 8-9"/>',dn:'<path d="M3 7l5 6 4-3 8 9"/>'});
 const Ic=({n,s=18})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{__html:IC[n]}}/>`;
@@ -1570,71 +1587,110 @@ function Remesas({rems,cw,flash}){
    <div className="ptot"><span>Rolas <b>${tot.length}</b>${nRev?html` <span className="mtag warn">${nRev} por revisar</span>`:null}</span><span>Volumen Smalia <b>${f3(SV)}</b> <${TotTag} tc=${tc} k="S"/></span><span>Volumen 605 <b>${f3(V6)}</b> <${TotTag} tc=${tc} k="6"/></span>${tc&&tc.rev?html`<span className="mtag warn">Totales: Revisar</span>`:null}</div>
    ${pt?html`<div className="mut text-sm">Totales que trae la remesa: ${pt.ps?'Smalia '+f3(pt.ps):''}${pt.ps&&pt.p6?' · ':''}${pt.p6?'605 '+f3(pt.p6):''}</div>`:null}
    ${er&&html`<div className="amsg er" role="alert">${er}</div>`}<div className="flex flex-wrap gap-2"><button type="button" className="btn pri" disabled=${sv||!cw} onClick=${save}>${sv?'Guardando…':'Guardar remesa'}</button><button type="button" className="btn" onClick=${()=>{setRows([]);setFn('');setEr('');setPt(null)}}>Descartar</button></div></div>`:(er?html`<div className="amsg er" role="alert">${er}</div>`:null)}</div>`}
-const WDN=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],WDL=['lunes','martes','miércoles','jueves','viernes','sábados','domingos'],FRN=[['all','Todo el día',''],['man','Mañana','5–12'],['tar','Tarde','12–19'],['noc','Noche','19–5']],PERN=[['todo','Todo'],['hoy','Hoy'],['sem','Esta semana'],['mes','Este mes'],['anio','Este año'],['cust','Personalizado']],PAL=['#E9A55C','#E8C98C','#8FB996','#C7B299','#D9776B','#8CA0B3'];
-const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const wkOf=s=>{const d=new Date(s+'T12:00:00');return(d.getDay()+6)%7};
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],GRN=[['anio','Año'],['tri','Trimestre'],['mes','Mes'],['sem','Semana'],['dia','Día']],FRN=[['all','Todo el día',''],['man','Mañana','5 a 12'],['tar','Tarde','12 a 19'],['noc','Noche','19 a 5']],PAL=['#E9A55C','#E8C98C','#8FB996','#C7B299','#D9776B','#8CA0B3'];
+const pd2=n=>String(n).padStart(2,'0');
+const isoD=d=>d.getFullYear()+'-'+pd2(d.getMonth()+1)+'-'+pd2(d.getDate());
+const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return isoD(d)};
 const hrOf=h=>{const m=String(h||'').match(/(\d{1,2}):(\d{2})/);return m?Number(m[1]):-1};
 const inFr=(fr,h)=>fr==='all'||(h<0?false:fr==='man'?h>=5&&h<12:fr==='tar'?h>=12&&h<19:(h>=19||h<5));
-function perRange(per,cu){const t=new Date();t.setHours(12,0,0,0);if(per==='hoy')return[isoD(t),isoD(t)];if(per==='sem'){const a=new Date(t);a.setDate(t.getDate()-((t.getDay()+6)%7));const b=new Date(a);b.setDate(a.getDate()+6);return[isoD(a),isoD(b)]}if(per==='mes')return[isoD(new Date(t.getFullYear(),t.getMonth(),1)),isoD(new Date(t.getFullYear(),t.getMonth()+1,0))];if(per==='anio')return[t.getFullYear()+'-01-01',t.getFullYear()+'-12-31'];if(per==='cust')return[cu[0]||'',cu[1]||''];return['','']}
-function SegBar({title,parts}){const tot=parts.reduce((a,p)=>a+p.v,0),key=parts.map(p=>p.v).join('|'),[go,setGo]=useState(false);useEffect(()=>{setGo(false);const t=setTimeout(()=>setGo(true),70);return()=>clearTimeout(t)},[key]);
- return html`<div className="sgb"><div className="sgt">${title}</div><div className="sgr" role="img" aria-label=${title+': '+parts.map(p=>p.l+' '+p.v).join(', ')}>${!tot?html`<div className="sgp k2" style=${{flexGrow:1}}><span>Sin datos</span></div>`:parts.map((p,i)=>html`<div key=${i} className=${'sgp k'+i} style=${{flexGrow:go&&tot?Math.max(p.v,tot*.05):.0001,transitionDelay:i*90+'ms'}}><span>${Math.round(p.v/tot*100)}%</span></div>`)}</div><div className="sgl">${parts.map((p,i)=>html`<span key=${i}><i style=${{background:['#150E0A','#E2A95A','#C9BBA6'][i]}}/>${p.l} <b>${p.v}</b></span>`)}</div></div>`}
-function BarsC({data,fmt}){const mx=Math.max(0,...data.map(d=>d.v)),key=data.map(d=>d.k+':'+d.v).join('|'),[go,setGo]=useState(false);useEffect(()=>{setGo(false);const t=requestAnimationFrame(()=>requestAnimationFrame(()=>setGo(true)));return()=>cancelAnimationFrame(t)},[key]);
- if(!data.length||!mx)return html`<p className="mut m-0" style=${{padding:'30px 0'}}>Sin datos en este período.</p>`;
- return html`<div className="rbars" role="img" aria-label="Gráfico de barras">${data.map((d,i)=>{const h=go?Math.max(d.v?3:0,d.v/mx*100):0;return html`<div className="rbc" key=${d.k} tabIndex="0" style=${{'--h':h+'%'}}><div className="bt"><span className="rv">${d.label}: ${fmt(d.v)}</span><i className=${d.v===mx?'mx':''} style=${{height:h+'%',transitionDelay:Math.min(i*30,600)+'ms'}}/></div><b>${data.length>12&&i%Math.ceil(data.length/10)!==0?'\u00A0':d.label}</b></div>`})}</div>`}
-function Donut({parts,total,center,sub}){const key=parts.map(p=>p.v).join('|'),[go,setGo]=useState(false);useEffect(()=>{setGo(false);const t=setTimeout(()=>setGo(true),90);return()=>clearTimeout(t)},[key]);const R=52,C=2*Math.PI*R;let off=0;
- return html`<div className="rdw"><svg viewBox="0 0 140 140" className="rdn" role="img" aria-label="Gráfico circular"><circle cx="70" cy="70" r=${R} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="16"/>${parts.map((p,i)=>{const len=total?p.v/total*C:0,el=html`<circle key=${i} cx="70" cy="70" r=${R} fill="none" stroke=${p.c} strokeWidth="16" strokeDasharray=${go?Math.max(0,len-1.5)+' '+(C-Math.max(0,len-1.5)):'0 '+C} strokeDashoffset=${-off} transform="rotate(-90 70 70)" style=${{transition:'stroke-dasharray .9s '+(i*120)+'ms cubic-bezier(.22,1,.36,1)'}}/>`;off+=len;return el})}</svg><div className="rdc"><b>${center}</b><small>${sub}</small></div></div>`}
-function InvRes({paq,rems}){
- const [per,setPer]=useState('todo'),[cu,setCu]=useState(['','']),[wd,setWd]=useState([]),[fr,setFr]=useState('all'),[mt,setMt]=useState('vs');
- const [a,b]=perRange(per,cu),inR=d=>!!d&&(!a||d>=a)&&(!b||d<=b),dirty=per!=='todo'||wd.length>0||fr!=='all',wkOK=d=>!wd.length||wd.includes(wkOf(d));
- const pk=(paq||[]).filter(p=>inR(p.fecha)&&wkOK(p.fecha)&&inFr(fr,hrOf(p.hora))),rm=(rems||[]).filter(r=>inR(r.fecha)&&wkOK(r.fecha));
- const rp=pk.filter(p=>p.tipo==='rola'),pp=pk.filter(p=>p.tipo==='prod');
- const S={rolas:rp.reduce((x,p)=>x+(p.und||0),0),vs:n3(rp.reduce((x,p)=>x+(p.vol||0),0)),v6:n3(rp.reduce((x,p)=>x+(p.vol605||0),0)),pp:pp.length,pu:pp.reduce((x,p)=>x+(p.und||0),0),pv:n3(pp.reduce((x,p)=>x+(p.vol||0),0))};
+const fDia=s=>{const d=new Date(s+'T12:00:00');return d.getDate()+' de '+MESL[d.getMonth()]};
+const capF=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const keyRange=(g,k)=>{if(g==='anio')return[k+'-01-01',k+'-12-31'];if(g==='tri'){const y=+k.slice(0,4),q=+k.slice(-1);return[y+'-'+pd2((q-1)*3+1)+'-01',isoD(new Date(y,q*3,0))]}if(g==='mes'){const y=+k.slice(0,4),m=+k.slice(5,7);return[k+'-01',isoD(new Date(y,m,0))]}if(g==='sem')return[k,addD(k,6)];return[k,k]};
+const keyText=(g,k)=>{if(g==='anio')return 'Año '+k;if(g==='tri')return 'Trimestre '+k.slice(-1)+' de '+k.slice(0,4)+' ('+['enero a marzo','abril a junio','julio a septiembre','octubre a diciembre'][+k.slice(-1)-1]+')';if(g==='mes')return capF(MESL[+k.slice(5,7)-1])+' '+k.slice(0,4);if(g==='sem'){const b=addD(k,6),same=k.slice(5,7)===b.slice(5,7);return 'Semana del '+(same?String(+k.slice(8,10)):fDia(k))+' al '+fDia(b)+' de '+b.slice(0,4)}return fDia(k)+' de '+k.slice(0,4)};
+function IvMenu({label,icon,items,value,onPick,circle,badge,title}){
+ const [o,setO]=useState(false),ref=useRef();
+ useEffect(()=>{if(!o)return;const h=e=>{if(ref.current&&!ref.current.contains(e.target))setO(false)},k=e=>{if(e.key==='Escape')setO(false)};document.addEventListener('pointerdown',h);document.addEventListener('keydown',k);return()=>{document.removeEventListener('pointerdown',h);document.removeEventListener('keydown',k)}},[o]);
+ return html`<div className="ivmw" ref=${ref}><button type="button" className=${circle?'ivcir':'rtg'} aria-haspopup="listbox" aria-expanded=${o} aria-label=${title||label} title=${title||label} onClick=${()=>setO(v=>!v)}>${circle?html`<${Ic} n=${icon} s=${19}/>${badge?html`<i className="ivdot"/>`:null}`:html`<span>${label}</span><${Ic} n="chd" s=${14}/>`}</button>${o?html`<div className="ivmenu" role="listbox">${items.map(([k,l,h])=>html`<button key=${k} type="button" role="option" aria-selected=${value===k} className=${'ivmi'+(value===k?' on':'')} onClick=${()=>{onPick(k);setO(false)}}><span>${l}</span>${h?html`<small>${h}</small>`:null}${value===k?html`<${Ic} n="check" s=${15}/>`:null}</button>`)}</div>`:null}</div>`}
+function IvSeg({title,parts}){const tot=parts.reduce((a,p)=>a+p.v,0),key=parts.map(p=>p.v).join('|'),[go,setGo]=useState(false);useEffect(()=>{setGo(false);const t=setTimeout(()=>setGo(true),70);return()=>clearTimeout(t)},[key]);
+ return html`<div><div className="ivsg" role="img" aria-label=${title+': '+parts.map(p=>p.l+' '+p.v).join(', ')}>${!tot?html`<div className="ivsp k2" style=${{flexGrow:1}}><span>Sin datos</span></div>`:parts.map((p,i)=>html`<div key=${i} className=${'ivsp k'+i} style=${{flexGrow:go?Math.max(p.v,tot*.05):.0001,transitionDelay:i*90+'ms'}}><span>${Math.round(p.v/tot*100)}%</span></div>`)}</div><div className="ivsl2">${parts.map((p,i)=>html`<span key=${i}><i style=${{background:['#150E0A','#E2A95A','#C9BBA6'][i]}}/>${p.l} <b>${p.v}</b></span>`)}</div></div>`}
+function IvDonut({parts,total,center,sub}){const key=parts.map(p=>p.v).join('|'),[go,setGo]=useState(false);useEffect(()=>{setGo(false);const t=setTimeout(()=>setGo(true),90);return()=>clearTimeout(t)},[key]);const R=52,C=2*Math.PI*R;let off=0;
+ return html`<div className="ivdw"><svg viewBox="0 0 140 140" className="ivdn" role="img" aria-label="Gráfico circular"><circle cx="70" cy="70" r=${R} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="16"/>${parts.map((p,i)=>{const len=total?p.v/total*C:0,el=html`<circle key=${i} cx="70" cy="70" r=${R} fill="none" stroke=${p.c} strokeWidth="16" strokeDasharray=${go?Math.max(0,len-1.5)+' '+(C-Math.max(0,len-1.5)):'0 '+C} strokeDashoffset=${-off} transform="rotate(-90 70 70)" style=${{transition:'stroke-dasharray .9s '+(i*120)+'ms cubic-bezier(.22,1,.36,1)'}}/>`;off+=len;return el})}</svg><div className="ivdc"><b>${center}</b><small>${sub}</small></div></div>`}
+function IvSec({ic,t,sub}){return html`<div className="ivsh"><span className="ivsi"><${Ic} n=${ic} s=${17}/></span><h3>${t}</h3>${sub?html`<small>${sub}</small>`:null}<i className="ivsl"/></div>`}
+function InvRes({paq,rems,onGo}){
+ const now=new Date(),[gr,setGr]=useState('mes'),[cy,setCy]=useState(now.getFullYear()),[cm,setCm]=useState(now.getMonth()),[sel,setSel]=useState(null),[fr,setFr]=useState('all'),[mt,setMt]=useState('ro'),[fu,setFu]=useState(''),init=useRef(false);
+ useEffect(()=>{if(paq&&!init.current){init.current=true;const ds=[...paq.map(p=>p.fecha),...(rems||[]).map(r=>r.fecha)].filter(Boolean).sort(),l=ds[ds.length-1];if(l){setCy(+l.slice(0,4));setCm(+l.slice(5,7)-1)}}},[paq]);
+ if(paq===null)return html`<div className="card rounded-2xl p-5 mut">Cargando resumen…</div>`;
+ const fundos=[...new Set([...(rems||[]).map(r=>r.fundo),...paq.map(p=>p.fundo)].filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y),'es'));
+ const P0=paq.filter(p=>!fu||p.fundo===fu),R0=(rems||[]).filter(r=>!fu||r.fundo===fu);
+ const [a,b]=sel?keyRange(gr,sel):['',''],inSel=d=>!!d&&(!sel||(d>=a&&d<=b)),view=!!sel||fr!=='all';
+ const inView=p=>inSel(p.fecha)&&inFr(fr,hrOf(p.hora)),pk=P0.filter(inView),rp=pk.filter(p=>p.tipo==='rola'),pp=pk.filter(p=>p.tipo==='prod');
+ const S={rolas:rp.reduce((x,p)=>x+(p.und||0),0),vs:n3(rp.reduce((x,p)=>x+(p.vol||0),0)),v6:n3(rp.reduce((x,p)=>x+(p.vol605||0),0)),pu:pp.reduce((x,p)=>x+(p.und||0),0),pv:n3(pp.reduce((x,p)=>x+(p.vol||0),0))};
+ const byId=new Map(paq.map(p=>[p.id,p]));
+ const RC=R0.map(r=>{const done=r.rolas.filter(x=>x.estado==='procesada'),inv=done.filter(x=>{if(!view)return true;const p=byId.get(x.paq);return !!p&&inView(p)});return{r,n:r.rolas.length,pr:inv.length,avail:r.rolas.length-done.length,vs:inv.reduce((s,x)=>s+(x.vs||0),0),v6:inv.reduce((s,x)=>s+(x.v605||0),0),vsT:r.rolas.reduce((s,x)=>s+(x.vs||0),0),v6T:r.rolas.reduce((s,x)=>s+(x.v605||0),0),arrived:!!sel&&r.fecha>=a&&r.fecha<=b,rev:r.rolas.some(x=>x.rev)}}).filter(o=>!view||o.pr>0||o.arrived).sort((x,y)=>String(y.r.fecha).localeCompare(String(x.r.fecha)));
+ const RT={n:RC.length,rec:RC.reduce((x,o)=>x+o.n,0),avail:RC.reduce((x,o)=>x+o.avail,0),pr:RC.reduce((x,o)=>x+o.pr,0)};
+ const stock=R0.reduce((x,r)=>x+r.rolas.filter(y=>y.estado!=='procesada').length,0);
+ // fundo: rolas procesadas
+ const byF=new Map();rp.forEach(p=>{const k=p.fundo||'Sin fundo',o=byF.get(k)||{k,ro:0,vs:0,v6:0};o.ro+=p.und||0;o.vs+=p.vol||0;o.v6+=p.vol605||0;byF.set(k,o)});const fl=[...byF.values()].sort((x,y)=>y.ro-x.ro),mxF=Math.max(0,...fl.map(o=>o.ro));
+ // productos
  const byP=new Map();pp.forEach(p=>{const o=byP.get(p.prod)||{name:p.prod,paq:0,und:0,vol:0,ml:0,m2:0};o.paq++;o.und+=p.und||0;o.vol+=p.vol||0;(p.lineas||[]).forEach(x=>{o.ml+=Number(x.l)||0;o.m2+=(Number(x.l)||0)*(Number(x.a)||0)/100});byP.set(p.prod,o)});
  const prods=[...byP.values()].sort((x,y)=>y.vol-x.vol),mxV=Math.max(0,...prods.map(o=>o.vol));
  const unOf=n=>{const i=D0&&D0.pr?D0.pr.indexOf(n):-1;return i<0||!D0.un?'':D0.un[i]||''};
  const eq=o=>{const u=unOf(o.name);return u==='ML'?[NF.format(o.ml),'metros lineales']:u==='M2'?[NF.format(o.m2),'m²']:u==='UND'?[NI(o.und),'unidades']:[f3(o.vol),'m³']};
- const RR=rm.map(r=>{const vs=n3(r.rolas.reduce((x,y)=>x+y.vs,0)),v6=n3(r.rolas.reduce((x,y)=>x+y.v605,0)),pr=r.rolas.filter(x=>x.estado==='procesada').length,tc=totCmp(vs,v6,r.rolas.length,r.tot);return{r,n:r.rolas.length,vs,v6,pr,rev:r.rolas.some(x=>x.rev)||!!(tc&&tc.rev)}}).sort((x,y)=>String(y.r.fecha).localeCompare(String(x.r.fecha)));
- const RT={n:RR.length,rol:RR.reduce((x,y)=>x+y.n,0),pr:RR.reduce((x,y)=>x+y.pr,0)};
- const disp=pk.filter(p=>p.estado!=='vendido').length,vend=pk.length-disp;
- const MT={vs:['Volumen Smalia (m³)',p=>p.tipo==='rola'?p.vol||0:0,f3],v6:['Volumen 605 (m³)',p=>p.tipo==='rola'?p.vol605||0:0,f3],ro:['Rolas procesadas',p=>p.tipo==='rola'?p.und||0:0,NI],pq:['Paquetes fabricados',p=>p.tipo==='prod'?1:0,NI],pv:['Productos (m³)',p=>p.tipo==='prod'?p.vol||0:0,f3]};
- const one=a&&a===b,span=a&&b?Math.round((new Date(b)-new Date(a))/864e5)+1:0,mode=one?'h':(span>62||(!a&&!b&&new Set(pk.map(p=>p.fecha)).size>40))?'m':'d';
- const bk=new Map();const keyOf=p=>mode==='h'?String(Math.max(0,hrOf(p.hora))).padStart(2,'0'):mode==='m'?String(p.fecha).slice(0,7):String(p.fecha);
- if(mode==='h')for(let h=0;h<24;h++)bk.set(String(h).padStart(2,'0'),0);else if(mode==='d'&&a&&b&&span<=31){const d=new Date(a+'T12:00:00');for(let i=0;i<span;i++){bk.set(isoD(d),0);d.setDate(d.getDate()+1)}}
- pk.forEach(p=>{const k=keyOf(p);bk.set(k,(bk.get(k)||0)+MT[mt][1](p))});
- const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
- const lab=k=>mode==='h'?k+'h':mode==='m'?MES[Number(k.slice(5,7))-1]+' '+k.slice(2,4):k.slice(8,10)+'/'+k.slice(5,7);
- const bars=[...bk.entries()].sort((x,y)=>x[0].localeCompare(y[0])).slice(-31).map(([k,v])=>({k,v:n3(v),label:lab(k)}));
  const dn=prods.slice(0,5).map((o,i)=>({l:o.name,v:o.vol,c:PAL[i]}));const rest=prods.slice(5).reduce((x,o)=>x+o.vol,0);if(rest>0)dn.push({l:'Otros',v:rest,c:PAL[5]});const dT=dn.reduce((x,o)=>x+o.v,0);
- const desc=[per==='todo'?'todo el período':per==='hoy'?'hoy':per==='sem'?'esta semana':per==='mes'?'este mes':per==='anio'?'este año':(a||'…')+' a '+(b||'…'),wd.length?wd.slice().sort().map(i=>WDL[i]).join(', '):'',fr!=='all'?'por la '+FRN.find(x=>x[0]===fr)[1].toLowerCase():''].filter(Boolean).join(' · ');
- const tg=i=>setWd(w=>w.includes(i)?w.filter(x=>x!==i):[...w,i]);
- const clear=()=>{setPer('todo');setCu(['','']);setWd([]);setFr('all')};
- if(paq===null)return html`<div className="card rounded-2xl p-5 mut">Cargando resumen…</div>`;
- return html`<div className="ires grid gap-6">
-  <div className="rhd"><div className="gtx"><h2>Resumen de inventario</h2><p>Mostrando ${desc}</p></div>
-   <div className="rbig"><div><b><${Num} v=${S.rolas} f=${NI}/></b><small>Rolas procesadas</small></div><div><b><${Num} v=${S.vs} f=${f3}/></b><small>m³ Smalia</small></div><div><b><${Num} v=${S.pp} f=${NI}/></b><small>Paquetes fabricados</small></div></div></div>
-  <section className="card rounded-2xl p-4 rflt np" style=${{'--i':0}} aria-label="Filtros del resumen">
-   <div className="rfr"><span className="rfl">Período</span>${PERN.map(([k,l])=>html`<button key=${k} type="button" className="rchip" aria-pressed=${per===k} onClick=${()=>setPer(k)}>${l}</button>`)}${per==='cust'?html`<span className="rdt"><input className="ai" type="date" value=${cu[0]} max=${cu[1]||undefined} onChange=${e=>setCu([e.target.value,cu[1]])} aria-label="Desde"/><span className="mut">a</span><input className="ai" type="date" value=${cu[1]} min=${cu[0]||undefined} onChange=${e=>setCu([cu[0],e.target.value])} aria-label="Hasta"/></span>`:null}</div>
-   <div className="rfr"><span className="rfl">Día</span>${WDN.map((l,i)=>html`<button key=${i} type="button" className="rchip d" aria-pressed=${wd.includes(i)} onClick=${()=>tg(i)}>${l}</button>`)}</div>
-   <div className="rfr"><span className="rfl">Horario</span>${FRN.map(([k,l,h])=>html`<button key=${k} type="button" className="rchip" aria-pressed=${fr===k} onClick=${()=>setFr(k)}>${l}${h?html`<small>${h}</small>`:null}</button>`)}${dirty?html`<button type="button" className="btn" onClick=${clear} style=${{marginLeft:'auto'}}><${Ic} n="x"/>Limpiar filtros</button>`:null}</div>
-   ${fr!=='all'?html`<div className="rsum">El horario aplica a los paquetes procesados. Las remesas se filtran solo por fecha y día.</div>`:null}</section>
-  <section className="card rounded-2xl p-5" style=${{'--i':1}}><div className="sgs"><${SegBar} title="Rolas de las remesas" parts=${[{l:'Procesadas',v:RT.pr},{l:'Pendientes',v:RT.rol-RT.pr}]}/><${SegBar} title="Paquetes del período" parts=${[{l:'Disponibles',v:disp},{l:'Vendidos',v:vend}]}/><${SegBar} title="Qué se procesó" parts=${[{l:'Paquetes de rolas',v:rp.length},{l:'Paquetes de productos',v:pp.length}]}/></div></section>
-  <div className="rsg">
-   <section className="card hero rounded-2xl p-5 rkpi c3" style=${{'--i':2}}><span className="ar"><${Ic} n="saw" s=${15}/></span><h3 className="kt">Rolas procesadas</h3><b className="n"><${Num} v=${S.rolas} f=${NI}/></b><small>${rp.length} paquetes de rolas</small></section>
-   <section className="card rounded-2xl p-5 rkpi c3" style=${{'--i':3}}><span className="ar"><${Ic} n="scale" s=${15}/></span><h3 className="kt">Metros Smalia</h3><b className="n"><${Num} v=${S.vs} f=${f3}/> <small>m³</small></b><small>de rolas procesadas</small></section>
-   <section className="card rounded-2xl p-5 rkpi c3" style=${{'--i':4}}><span className="ar"><${Ic} n="scale" s=${15}/></span><h3 className="kt">Metros 605</h3><b className="n"><${Num} v=${S.v6} f=${f3}/> <small>m³</small></b><small>de rolas procesadas</small></section>
-   <section className="card rounded-2xl p-5 rkpi c3" style=${{'--i':5}}><span className="ar"><${Ic} n="pkg" s=${15}/></span><h3 className="kt">Paquetes fabricados</h3><b className="n"><${Num} v=${S.pp} f=${NI}/></b><small>${NI(S.pu)} piezas · ${f3(S.pv)} m³</small></section>
+ // grafico (ignora la seleccion, respeta fundo y horario)
+ const yrs=[...new Set([...P0.map(p=>+String(p.fecha).slice(0,4)),now.getFullYear()])].filter(Boolean).sort();
+ let B=[];
+ if(gr==='anio')B=yrs.map(y=>({k:String(y),l:String(y),a:y+'-01-01',b:y+'-12-31'}));
+ else if(gr==='tri')B=[1,2,3,4].map(q=>({k:cy+'-Q'+q,l:'T'+q,a:cy+'-'+pd2((q-1)*3+1)+'-01',b:isoD(new Date(cy,q*3,0))}));
+ else if(gr==='mes')B=MESC.map((m,i)=>({k:cy+'-'+pd2(i+1),l:m,a:cy+'-'+pd2(i+1)+'-01',b:isoD(new Date(cy,i+1,0))}));
+ else if(gr==='sem'){const d=new Date(cy,cm,1);d.setDate(d.getDate()-((d.getDay()+6)%7));const end=new Date(cy,cm+1,0);let n=1;while(d<=end){const x=isoD(d),e=new Date(d);e.setDate(e.getDate()+6);B.push({k:x,l:d.getDate()+'–'+e.getDate(),a:x,b:isoD(e),w:'S'+n});d.setDate(d.getDate()+7);n++}}
+ else B=Array.from({length:new Date(cy,cm+1,0).getDate()},(_,i)=>{const x=cy+'-'+pd2(cm+1)+'-'+pd2(i+1);return{k:x,l:String(i+1),a:x,b:x}});
+ const val=bk=>{const L=P0.filter(p=>p.fecha>=bk.a&&p.fecha<=bk.b&&inFr(fr,hrOf(p.hora)));return mt==='ro'?L.filter(p=>p.tipo==='rola').reduce((x,p)=>x+(p.und||0),0):L.filter(p=>p.tipo==='prod').length};
+ const bars=B.map(x=>({...x,v:val(x)})),mx=Math.max(0,...bars.map(x=>x.v));
+ const stp=Math.max(1,(()=>{const r=mx/4,pw=Math.pow(10,Math.floor(Math.log10(Math.max(r,1)))),m=r/pw;return Math.ceil(m<=1?1:m<=2?2:m<=5?5:10)*pw})()),top=stp*4,ticks=[0,1,2,3,4].map(i=>stp*i);
+ const ctxL=gr==='anio'?'':(gr==='mes'||gr==='tri')?String(cy):capF(MESL[cm])+' '+cy;
+ const stepCtx=n=>{setSel(null);if(gr==='mes'||gr==='tri')setCy(y=>y+n);else{const d=new Date(cy,cm+n,1);setCy(d.getFullYear());setCm(d.getMonth())}};
+ const pick=k=>setSel(s=>s===k?null:k);
+ const frL=FRN.find(x=>x[0]===fr)[1],mtL=mt==='ro'?'Rolas procesadas':'Paquetes fabricados';
+ return html`<div className="ires">
+  <div className="ivhd"><div className="gtx"><h2>Resumen de inventario</h2><p>${sel?keyText(gr,sel):'Todo el período'}${fr!=='all'?' · '+frL.toLowerCase():''}${fu?' · fundo '+fu:''}</p></div>
+   <div className="ivhr"><div className="ivbig"><div><b><${Num} v=${stock} f=${NI}/></b><small>Rolas disponibles</small></div><div><b><${Num} v=${S.rolas} f=${NI}/></b><small>Rolas procesadas</small></div><div><b><${Num} v=${pp.length} f=${NI}/></b><small>Paquetes fabricados</small></div></div>
+    <${IvMenu} circle=${true} icon="filter" badge=${!!fu} title=${fu?'Fundo: '+fu:'Filtrar por fundo'} value=${fu} onPick=${setFu} items=${[['','Todos los fundos',''],...fundos.map(f=>[f,f,''])]}/></div></div>
+  <section className="card rchart" style=${{'--i':0}}><div className="rch"><div><h3 className="h3 m-0">Actividad de procesado</h3><p className="mut text-sm m-0">${mtL} · toca una barra para filtrar todo</p></div>
+    <div className="ivctl"><${IvMenu} label=${frL} title="Horario" value=${fr} onPick=${setFr} items=${FRN}/><div className="ivseg" role="group" aria-label="Qué se grafica"><button type="button" className="ivchip" aria-pressed=${mt==='ro'} onClick=${()=>setMt('ro')}>Rolas</button><button type="button" className="ivchip" aria-pressed=${mt==='pq'} onClick=${()=>setMt('pq')}>Paquetes</button></div></div></div>
+   <div className="ivctl"><div className="ivseg" role="group" aria-label="Escala">${GRN.map(([k,l])=>html`<button key=${k} type="button" className="ivchip" aria-pressed=${gr===k} onClick=${()=>{setGr(k);setSel(null)}}>${l}</button>`)}</div>
+    ${ctxL?html`<div className="ivnav"><button type="button" onClick=${()=>stepCtx(-1)} aria-label="Anterior">‹</button><span>${ctxL}</span><button type="button" onClick=${()=>stepCtx(1)} aria-label="Siguiente">›</button></div>`:null}
+    <span className="ivsel">${sel?html`<b>${keyText(gr,sel)}</b>`:gr==='sem'?'Elige una semana (lunes a domingo)':gr==='dia'?'Elige un día':'Todo el período'}</span></div>
+   <div className="rscr"><div className="rplot" style=${{minWidth:Math.max(bars.length*40+44,0)}}>
+    <div className="ryax" aria-hidden="true">${ticks.slice().reverse().map((v,i)=>html`<span key=${i}>${NI(v)}</span>`)}</div>
+    <div key=${gr+cy+cm+mt+fr+fu} className=${'rbars'+(sel?' has':'')} role="group" aria-label=${mtL}>
+     <div className="rgrid" aria-hidden="true">${ticks.map((v,i)=>html`<i key=${i}/>`)}</div>
+     ${bars.map((x,i)=>{const p=x.v/top*100;return html`<button key=${x.k} type="button" className="rb" aria-pressed=${sel===x.k} onClick=${()=>pick(x.k)} aria-label=${keyText(gr,x.k)+': '+x.v+(mt==='ro'?' rolas':' paquetes')}><span className="rbw"><span className="rbt" style=${{bottom:'calc('+p+'% + 8px)'}}>${NI(x.v)}</span><span className="rbr" style=${{clipPath:'inset('+(100-p)+'% 0 0 0 round 12px 12px 6px 6px)',animationDelay:i*35+'ms'}}><i className="rbs"/></span></span><span className="rbl" title=${keyText(gr,x.k)}>${x.l}</span></button>`})}
+    </div></div></div>
+   ${(sel||fr!=='all'||fu)?html`<div className="rfoot" style=${{display:'flex',flexWrap:'wrap',gap:8}}>${sel?html`<button type="button" className="fx" onClick=${()=>setSel(null)} aria-label="Quitar período">${keyText(gr,sel)}<${Ic} n="x" s=${14}/></button>`:null}${fr!=='all'?html`<button type="button" className="fx" onClick=${()=>setFr('all')} aria-label="Quitar horario">${frL}<${Ic} n="x" s=${14}/></button>`:null}${fu?html`<button type="button" className="fx" onClick=${()=>setFu('')} aria-label="Quitar fundo">Fundo ${fu}<${Ic} n="x" s=${14}/></button>`:null}</div>`:null}</section>
+
+  <${IvSec} ic="db" t="Remesas" sub=${view?'Las que tuvieron procesado en la selección':'Todas las que han llegado'}/>
+  <div className="ivgrid">
+   <section className="card hero ivk rounded-2xl p-5" style=${{'--i':1}}><span className="ar"><${Ic} n="db" s=${15}/></span><h3 className="kt">Remesas</h3><b className="n"><${Num} v=${RT.n} f=${NI}/></b><small>${view?'con actividad en la selección':'llegadas en total'}</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':2}}><h3 className="kt">Rolas recibidas</h3><b className="n"><${Num} v=${RT.rec} f=${NI}/></b><small>en estas remesas</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':3}}><h3 className="kt">Rolas disponibles</h3><b className="n"><${Num} v=${RT.avail} f=${NI}/></b><small>aún sin procesar</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':4}}><h3 className="kt">Procesadas ${view?'en la selección':'en total'}</h3><b className="n"><${Num} v=${RT.pr} f=${NI}/></b><small>de estas remesas</small></section>
   </div>
-  <div className="rsg">
-   <section className="card rounded-2xl p-5 grid gap-3 c8" style=${{'--i':6}}><div className="flex flex-wrap items-center gap-3"><div className="mr-auto"><h3 className="h3 m-0">Procesado ${mode==='h'?'por hora':mode==='m'?'por mes':'por día'}</h3><p className="mut text-sm m-0">${MT[mt][0]}</p></div><div className="rfr">${Object.entries(MT).map(([k,v])=>html`<button key=${k} type="button" className="rchip" aria-pressed=${mt===k} onClick=${()=>setMt(k)}>${k==='vs'?'Smalia':k==='v6'?'605':k==='ro'?'Rolas':k==='pq'?'Paquetes':'Productos m³'}</button>`)}</div></div><${BarsC} data=${bars} fmt=${MT[mt][2]}/></section>
-   <section className="card rounded-2xl p-5 grid gap-3 c4" style=${{'--i':7}}><h3 className="h3 m-0">Productos fabricados</h3><p className="mut text-sm m-0">Reparto por volumen</p>${dT>0?html`<${React.Fragment}><${Donut} parts=${dn} total=${dT} center=${f3(dT)} sub="m³ en total"/><div className="rlg">${dn.map((o,i)=>html`<div key=${i}><i style=${{background:o.c}}/><span>${o.l}</span><em>${Math.round(o.v/dT*100)}%</em></div>`)}</div><//>`:html`<p className="mut m-0" style=${{padding:'30px 0'}}>Aún no hay productos fabricados.</p>`}</section>
+  <section className="card rounded-2xl p-5" style=${{'--i':5}}><${IvSeg} title="Rolas de las remesas" parts=${[{l:view?'Procesadas en la selección':'Procesadas',v:RT.pr},{l:'Disponibles',v:RT.avail}]}/></section>
+  ${RC.length?html`<div className="ivrg">${RC.map(({r,n,pr,avail,vs,v6,pc,rev},i)=>{const pp2=n?pr/n*100:0;return html`<section className="card ivrm rounded-2xl p-5" key=${r.id} style=${{'--i':6+Math.min(i,6)}}><div className="t"><div><b>${r.fundo}</b><small>${r.lote?r.lote+' · ':''}Llegó el ${fdd(r.fecha)}</small></div><span className="pc">${Math.round(pp2*10)/10}%</span></div>
+    <div className="ivhb" role="img" aria-label=${'Procesado: '+Math.round(pp2)+' por ciento'}><u style=${{width:pp2+'%'}}/></div>
+    <div className="m"><span><strong>${pr}</strong> de ${n} rolas procesadas${view?' en la selección':''} · ${avail} disponibles</span><span>Smalia <strong>${f3(n3(vs))}</strong> m³ · 605 <strong>${f3(n3(v6))}</strong> m³</span></div>
+    <div className="f">${rev?html`<span className="mtag warn">Revisar</span>`:null}<button type="button" className="ivgo" style=${{marginLeft:'auto'}} onClick=${()=>onGo&&onGo(r.fundo+(r.lote?' '+r.lote:''))}>Ver medidas<${Ic} n="arrow" s=${14}/></button></div></section>`})}</div>`:html`<p className="ivem">No hay remesas para esta selección.</p>`}
+
+  <${IvSec} ic="saw" t="Rolas procesadas" sub=${sel||fr!=='all'?'En la selección':'Todo lo procesado'}/>
+  <div className="ivgrid">
+   <section className="card hero ivk rounded-2xl p-5" style=${{'--i':1}}><span className="ar"><${Ic} n="saw" s=${15}/></span><h3 className="kt">Rolas procesadas</h3><b className="n"><${Num} v=${S.rolas} f=${NI}/></b><small>en las rolas</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':2}}><h3 className="kt">Paquetes de rolas</h3><b className="n"><${Num} v=${rp.length} f=${NI}/></b><small>registrados</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':3}}><h3 className="kt">Metros Smalia</h3><b className="n"><${Num} v=${S.vs} f=${f3}/> <small>m³</small></b><small>volumen procesado</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':4}}><h3 className="kt">Metros 605</h3><b className="n"><${Num} v=${S.v6} f=${f3}/> <small>m³</small></b><small>volumen procesado</small></section>
   </div>
-  <div className="rsg">
-   <section className="card rounded-2xl p-5 grid gap-3 c6" style=${{'--i':8}}><div className="flex items-center gap-3"><h3 className="h3 m-0 mr-auto">Medidas por producto</h3><span className="mut text-sm">${prods.length} productos</span></div>
-    ${prods.length?html`<div className="rpl">${prods.map(o=>{const [v,u]=eq(o);return html`<div className="rpr" key=${o.name}><div className="t"><b>${o.name}</b><em>${v} ${u}</em></div><div className="m">${o.paq} paquetes · ${NI(o.und)} piezas · ${f3(o.vol)} m³${unOf(o.name)==='ML'||unOf(o.name)==='M2'?'':' · '+NF.format(o.ml)+' ml'}</div><div className="bar"><u style=${{width:(mxV?o.vol/mxV*100:0)+'%'}}/></div></div>`})}</div>`:html`<p className="mut m-0">Sin productos fabricados en este período.</p>`}</section>
-   <section className="card rounded-2xl p-5 grid gap-3 c6" style=${{'--i':9}}><div className="flex items-center gap-3"><h3 className="h3 m-0 mr-auto">Remesas que han llegado</h3><span className="mut text-sm">${RT.n} remesas · ${NI(RT.rol)} rolas</span></div>
-    ${RR.length?html`<div className="rpl">${RR.map(({r,n,vs,v6,pr,rev})=>html`<div className="rrm" key=${r.id}><b>${r.fundo}${r.lote?html`<span className="mut"> · ${r.lote}</span>`:null}${rev?html`<span className="mtag warn rmt">Revisar</span>`:null}</b><span className="a">${fdd(r.fecha)} · ${n} rolas · ${pr} procesadas</span><span className="b">Smalia <strong>${f3(vs)}</strong><br/>605 <strong>${f3(v6)}</strong></span></div>`)}</div>`:html`<p className="mut m-0">No llegaron remesas en este período.</p>`}</section>
-  </div></div>`}
-function Almacen({tab,can,rmIn,feIn,onRm,onFe,gq}){
+  ${!fu&&fl.length>0?html`<section className="card rounded-2xl p-5 grid gap-3" style=${{'--i':5}}><h3 className="h3 m-0">Por fundo</h3><div className="ivls">${fl.map(o=>html`<div className="ivlr" key=${o.k}><div className="t"><b>${o.k}</b><em>${NI(o.ro)} rolas</em></div><div className="ivhb"><u style=${{width:(mxF?o.ro/mxF*100:0)+'%'}}/></div><div className="m">Smalia ${f3(n3(o.vs))} m³ · 605 ${f3(n3(o.v6))} m³</div></div>`)}</div></section>`:null}
+
+  <${IvSec} ic="pkg" t="Paquetes fabricados" sub=${sel||fr!=='all'?'En la selección':'Todo lo fabricado'}/>
+  <div className="ivgrid ivg3">
+   <section className="card hero ivk rounded-2xl p-5" style=${{'--i':1}}><span className="ar"><${Ic} n="pkg" s=${15}/></span><h3 className="kt">Paquetes fabricados</h3><b className="n"><${Num} v=${pp.length} f=${NI}/></b><small>${prods.length} productos distintos</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':2}}><h3 className="kt">Piezas</h3><b className="n"><${Num} v=${S.pu} f=${NI}/></b><small>unidades fabricadas</small></section>
+   <section className="card ivk rounded-2xl p-5" style=${{'--i':3}}><h3 className="kt">Volumen</h3><b className="n"><${Num} v=${S.pv} f=${f3}/> <small>m³</small></b><small>de productos</small></section>
+  </div>
+  ${prods.length?html`<div className="ivtwo"><section className="card rounded-2xl p-5 grid gap-3" style=${{'--i':4}}><h3 className="h3 m-0">Medidas por producto</h3><div className="ivls">${prods.map(o=>{const [v,u]=eq(o);return html`<div className="ivlr" key=${o.name}><div className="t"><b>${o.name}</b><em>${v} ${u}</em></div><div className="ivhb"><u style=${{width:(mxV?o.vol/mxV*100:0)+'%'}}/></div><div className="m">${o.paq} paquetes · ${NI(o.und)} piezas · ${f3(o.vol)} m³</div></div>`})}</div></section>
+   <section className="card rounded-2xl p-5 grid gap-3" style=${{'--i':5,alignContent:'start'}}><h3 className="h3 m-0">Reparto por volumen</h3>${dT>0?html`<${IvDonut} parts=${dn} total=${dT} center=${f3(dT)} sub="m³ en total"/><div className="ivlg">${dn.map((o,i)=>html`<div key=${i}><i style=${{background:o.c}}/><span>${o.l}</span><em>${Math.round(o.v/dT*100)}%</em></div>`)}</div>`:html`<p className="ivem">Sin volumen.</p>`}</section></div>`:html`<p className="ivem">No hay paquetes fabricados en esta selección${fu?'. Los paquetes sin fundo no aparecen cuando eliges un fundo.':'.'}</p>`}
+ </div>`}
+function Almacen({tab,can,rmIn,feIn,onRm,onFe,gq,goInv}){
  const cw=!can||can.w,cd=!can||can.d,adm=!!(can&&can.a);
  const [paq,setPaq]=useState(null),[rems,setRems]=useState([]),[rm,setRm]=useState('rola'),[msg,setMsg]=useState(''),[kf,setKf]=useState(0),[ed,setEd]=useState(null),[open,setOpen]=useState(null),[fe,setFe]=useState('disp'),[ft,setFt]=useState('all'),[ty,setTy]=useState('rem'),[fp,setFp]=useState('all'),[fq,setFq]=useState(''),[sel,setSel]=useState({}),[bz,setBz]=useState(false),mt=useRef();
  const flash=m=>{setMsg(m);clearTimeout(mt.current);mt.current=setTimeout(()=>setMsg(''),3000)};
@@ -1657,7 +1713,7 @@ function Almacen({tab,can,rmIn,feIn,onRm,onFe,gq}){
  const dl=async(name,rows,cols,title,sub)=>{setBz(true);try{const b=await pdfInv({company:'ASERRADERO COJEDES',title,sub,cols,rows}),r=await saveFile(name,new Blob([b],{type:'application/pdf'}));flash(r==='ok'?'PDF descargado.':r==='declined'?'Descarga cancelada.':'No se pudo descargar el PDF.')}catch(e){flash('No se pudo crear el PDF.')}setBz(false)};
  const n1=x=>fm(n2(x)),lineRows=(p,first,x6)=>p.lineas.map((x,i)=>{const rl=p.tipo==='rola';return{c:[i===0?codOf(p):'',...(first?[i===0?fdd(p.fecha)+' '+t12(p.hora):'']:[]),rl?fm(x.l)+' x A '+n1(x.pa)+' x B '+n1(x.pb):fm(x.l)+' x '+fm(x.a)+' x '+fm(x.h),'1',f3(rl?x.vs:x.v),...(x6?[rl?f3(x.v605):'']:[])]}});
  if(tab==='ireg')return html`<div className="card rounded-2xl p-5 grid gap-4"><h3 className="h3 m-0">Registro de inventario</h3>${note}${rm==='rem'?html`<${Remesas} rems=${rems} cw=${cw} flash=${flash}/>`:html`<${PaqForm} key=${kf+rm} tipoIn=${rm} rems=${rems} onSave=${create} can=${cw}/>`}</div>`;
- if(tab==='ires')return html`<${InvRes} paq=${paq} rems=${rems}/>`;
+ if(tab==='ires')return html`<${InvRes} paq=${paq} rems=${rems} onGo=${goInv}/>`;
   if(tab==='iinv'&&ty==='rem'){const q=fq.trim().toLowerCase(),rl=rems.slice().sort((a,b)=>(b.fecha+b.creado).localeCompare(a.fecha+a.creado)).filter(r=>!q||(r.fundo+' '+(r.lote||'')+' '+r.rolas.map(x=>x.cod).join(' ')).toLowerCase().includes(q)),nR=rems.reduce((a,r)=>a+r.rolas.length,0),nP=rems.reduce((a,r)=>a+r.rolas.filter(x=>x.estado==='procesada').length,0),vS=n3(rems.reduce((a,r)=>a+r.rolas.reduce((b,x)=>b+x.vs,0),0));
   return html`<div className="grid gap-6"><${KpiRow} items=${[{ic:'db',t:'Remesas guardadas',v:html`<${Num} v=${rems.length} f=${NI}/>`,s:'registradas en total'},{ic:'saw',t:'Rolas recibidas',v:html`<${Num} v=${nR} f=${NI}/>`,s:nP+' ya procesadas'},{ic:'scale',t:'Volumen Smalia (m³)',v:html`<${Num} v=${vS} f=${f3}/>`,s:'de todas las remesas'}]}/><div className="card rounded-2xl p-5 grid gap-3"><div className="flex flex-wrap items-center gap-3"><h3 className="h3 m-0 mr-auto">Remesas <span className="mut text-sm">· ${rl.length}</span></h3></div><div className="pfilt"><input className="ai" type="search" value=${fq} onInput=${e=>setFq(e.target.value)} placeholder="Buscar fundo, martillo o rola…" aria-label="Buscar"/></div>${note}${rl.length?rl.map(r=>html`<${RemItem} key=${r.id} r=${r} cw=${cw} all=${rems} flash=${flash}/>`):html`<p className="mut m-0">${rems.length?'Ninguna remesa coincide con la búsqueda.':'Aún no hay remesas guardadas. Se registran en Registro → Remesas.'}</p>`}</div></div>`}
  if(paq===null)return html`<div className="card rounded-2xl p-5 mut">Cargando inventario…</div>`;
@@ -1977,7 +2033,7 @@ function Side({tabs,tab,setTab,appM,chMode,modeOK,sv,setSubV,q,setQ,D,acc,onGear
  const cur=tabs.find(x=>x[0]===tab),lab=mm?'Modos':(cur?cur[2]:'');
  const ring=html`<svg className="sbrg" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="2.5"/><circle cx="22" cy="22" r="19" fill="none" stroke="#E5C27A" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="88 120" transform="rotate(-90 22 22)"/></svg>`;
  return html`<div className=${'sb np'+(open?' open':'')}>
-  <div className="tb">
+  <div className="topb">
   <div className="tbsw"><label className="tbs"><${Ic} n="search" s=${17}/><input type="search" value=${sq} onInput=${e=>{setSq(e.target.value);setPk(false);setTf(true)}} onFocus=${()=>setTf(true)} onBlur=${()=>setTimeout(()=>setTf(false),180)} onKeyDown=${e=>{if(e.key==='Escape'){setTf(false);e.target.blur()}}} placeholder="Buscar en todo Reisy…" aria-label="Buscar" autoComplete="off"/>${sq?html`<button type="button" className="tbx" onMouseDown=${e=>e.preventDefault()} onClick=${()=>{setSq('');setPk(false)}} aria-label="Borrar búsqueda"><${Ic} n="x" s=${13}/></button>`:html`<kbd>Ctrl K</kbd>`}</label>
   ${showT?html`<div className="tbres" role="listbox">${R.length?R.map((r,i)=>html`<${React.Fragment} key=${i}>${i===0||R[i-1].g!==r.g?html`<div className="tbg">${r.g}</div>`:null}<button type="button" className="tbi" role="option" onMouseDown=${e=>e.preventDefault()} onClick=${r.a}><${Ic} n=${r.ic} s=${17}/><span>${r.t}</span></button><//>`):html`<p className="tbem">Sin resultados para “${sq.trim()}”.</p>`}</div>`:null}</div>
   <div className="tbr"><${Clk}/><${Notif} iss=${iss}/><div className="tbu"><button type="button" className="tbav" onClick=${()=>setTu(v=>!v)} aria-expanded=${tu} aria-label="Mi cuenta" title=${nm}>${ini(nm)}<i/></button>${tu?html`<div className="tbum" role="menu"><b>${nm}</b><small>${em||cgL(acc)}</small><small>${cgL(acc)}</small><button type="button" className="abtn g" onClick=${()=>{setTu(false);onGear()}}>Configuración</button>${acc.sb?html`<button type="button" className="abtn g" onClick=${()=>acc.sb.auth.signOut()}>Cerrar sesión</button>`:null}</div>`:null}</div></div>
@@ -2279,7 +2335,7 @@ function App(){
   ${fs&&html`<${CfgFull} st=${cst} a=${acc} fs=${fs} onBack=${backFs}/>`}
  <${UpModal} open=${up} drag=${drag} busy=${busy} note=${note} pend=${pend} custom=${data!==D0} onClose=${()=>setUp(false)} onPick=${f=>onFile(f)} onForce=${()=>onFile(pend,true)} onReset=${reset}/>
  <main className=${'mainw px-4 sm:px-6 py-6 grid gap-6'+(intro?' intro':'')}>
- ${appM==='i'?html`<${Almacen} tab=${tab} can=${{w:actOK('inventario'),d:actOK('descargas'),a:!!acc.admin}} rmIn=${sv.ireg} feIn=${sv.iinv} onRm=${k=>setSv(o=>({...o,ireg:k}))} onFe=${k=>setSv(o=>({...o,iinv:k}))} gq=${gq}/>`:appM==='c'?html`<${Acc} tab=${tab} can=${{w:actOK('asientos'),d:actOK('descargas')}}/>`:html`<${React.Fragment}><div className="ghd"><div className="gtx"><h2>${(h=>h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')(new Date().getHours())}${(acc.me&&acc.me.name)?', '+String(acc.me.name).split(' ')[0]:''} <span className="wv" aria-hidden="true">👋</span></h2><p>Aserradero Cojedes · ${ml(MIN.slice(0,7))} – ${ml(MAX.slice(0,7))} · Códigos 0 y 2</p></div>${tab==='gen'?null:html`<div className="ghr"><button type="button" className="perb" aria-expanded=${perO} onClick=${()=>setPerO(v=>!v)}><${Ic} n="cal" s=${16}/><span>${(()=>{const a=from.slice(0,7),b=to.slice(0,7);return from===MIN&&to===MAX?'Todo el período':a===b?ml(a):ml(a)+' – '+ml(b)})()}</span><${Ic} n="chd" s=${15}/></button>${perO?html`<div className="perp card" role="dialog" aria-label="Período"><${TimeBar} D=${D} from=${from} to=${to} MIN=${MIN} MAX=${MAX} setRange=${r=>{setFrom(r[0]);setTo(r[1])}}/></div>`:null}</div>`}</div>
+ ${appM==='i'?html`<${Almacen} tab=${tab} can=${{w:actOK('inventario'),d:actOK('descargas'),a:!!acc.admin}} rmIn=${sv.ireg} feIn=${sv.iinv} onRm=${k=>setSv(o=>({...o,ireg:k}))} onFe=${k=>setSv(o=>({...o,iinv:k}))} gq=${gq} goInv=${q=>{setTab('iinv');setSv(o=>({...o,iinv:'rem'}));setGq({t:q,k:Date.now()})}}/>`:appM==='c'?html`<${Acc} tab=${tab} can=${{w:actOK('asientos'),d:actOK('descargas')}}/>`:html`<${React.Fragment}><div className="ghd"><div className="gtx"><h2>${(h=>h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')(new Date().getHours())}${(acc.me&&acc.me.name)?', '+String(acc.me.name).split(' ')[0]:''} <span className="wv" aria-hidden="true">👋</span></h2><p>Aserradero Cojedes · ${ml(MIN.slice(0,7))} – ${ml(MAX.slice(0,7))} · Códigos 0 y 2</p></div>${tab==='gen'?null:html`<div className="ghr"><button type="button" className="perb" aria-expanded=${perO} onClick=${()=>setPerO(v=>!v)}><${Ic} n="cal" s=${16}/><span>${(()=>{const a=from.slice(0,7),b=to.slice(0,7);return from===MIN&&to===MAX?'Todo el período':a===b?ml(a):ml(a)+' – '+ml(b)})()}</span><${Ic} n="chd" s=${15}/></button>${perO?html`<div className="perp card" role="dialog" aria-label="Período"><${TimeBar} D=${D} from=${from} to=${to} MIN=${MIN} MAX=${MAX} setRange=${r=>{setFrom(r[0]);setTo(r[1])}}/></div>`:null}</div>`}</div>
  ${tab==='gen'?null:(dirty||chips.length>0)?html`<div className="flex flex-wrap items-center gap-2 np">${dirty?html`<button type="button" className="btn" onClick=${clear}><${Ic} n="x"/>Limpiar filtros</button>`:null}${chips.map(([k,l])=>html`<button key=${k} type="button" className="fx" onClick=${()=>set(k,null)} aria-label=${'Quitar filtro '+l}>${l}<${Ic} n="x" s=${14}/></button>`)}</div>`:null}
  <p role="status" className="mut text-sm np" style=${{margin:0,minHeight:'1.2em'}}>${msg}</p>
  <div key=${tab+ld} className="fi grid gap-6">${ld?html`<div role="status" className="grid gap-3"><p className="mut m-0">Cargando datos de ventas…</p><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">${[1,2,3,4].map(i=>html`<div key=${i} className="card rounded-2xl h-28 sk"/>`)}</div></div>`
